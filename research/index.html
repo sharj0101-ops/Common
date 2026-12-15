@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sharj Tirumalasetti · MSc Research Portfolio</title>
+<meta name="description" content="MSc research case study by Sharj Tirumalasetti: one-hour-ahead prediction of electricity and chilled-water demand for a 21-storey educational building using MySQL, Python, machine learning, Power BI and a representative Revit 2027 model.">
+<meta property="og:title" content="Prediction of Electricity Load and Cooling Demand Using BIM Visualisations">
+<meta property="og:description" content="A data-driven building energy prediction framework. MSc Construction Management with BIM, Coventry University.">
+<meta property="og:image" content="assets/revit-3d-tower.webp">
+<meta name="theme-color" content="#070b14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b14;--bg2:#0b1220;--bg3:#0f1828;--card:rgba(255,255,255,.035);--line:rgba(148,170,210,.14);--line2:rgba(148,170,210,.26);
+--txt:#e8eef7;--mut:#93a3bb;--dim:#62728b;--blue:#3b82f6;--cyan:#22d3ee;--green:#34d399;--orange:#fb923c;--violet:#a78bfa;
+--hd:'Space Grotesk',system-ui,sans-serif;--bd:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--txt);font:16px/1.6 var(--bd);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1240px,92vw);margin:0 auto}
+.mono{font-family:var(--mono)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* top bar */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(7,11,20,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;height:60px}
+.back{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 14px var(--hd)}
+.back b{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--blue),var(--cyan));color:#04101e;font-size:13px}
+.back small{display:block;color:var(--mut);font:500 11px var(--bd)}
+.tnav{margin-left:auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tnav::-webkit-scrollbar{display:none}
+.tnav a{font:500 12.5px var(--bd);color:var(--mut);text-decoration:none;padding:7px 10px;border-radius:8px;white-space:nowrap}
+.tnav a:hover,.tnav a.on{color:var(--txt);background:rgba(255,255,255,.06)}
+.tnav a i{font:600 10px var(--mono);color:var(--cyan);font-style:normal;margin-right:5px}
+#prog{position:fixed;top:60px;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));z-index:51}
+/* sections */
+section{position:relative;padding:120px 0}
+.eyebrow{display:flex;align-items:center;gap:12px;font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin-bottom:18px}
+.eyebrow i{font-style:normal;color:var(--dim)}
+.eyebrow::after{content:"";flex:0 0 60px;height:1px;background:var(--line2)}
+h2{font:600 clamp(30px,4.2vw,52px)/1.05 var(--hd);letter-spacing:-.02em;max-width:18ch}
+h3{font:600 20px/1.25 var(--hd)}
+.lead{color:var(--mut);font-size:18px;max-width:62ch;margin-top:18px}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 75%);pointer-events:none;opacity:.55}
+.note{display:inline-flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--mut);border:1px solid var(--line);border-left:3px solid var(--orange);padding:10px 14px;border-radius:8px;background:rgba(251,146,60,.05);margin-top:22px;max-width:70ch}
+.tag{display:inline-block;font:600 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:6px;border:1px solid var(--line2);color:var(--mut)}
+.tag.ok{color:var(--green);border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.07)}
+.tag.fut{color:var(--orange);border-color:rgba(251,146,60,.4);background:rgba(251,146,60,.07)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+figure.shot{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line2);background:#0d1525;cursor:zoom-in}
+figure.shot img{width:100%;height:auto;transition:transform .6s}
+figure.shot:hover img{transform:scale(1.02)}
+figure.shot figcaption{font:500 12px var(--mono);color:var(--mut);padding:10px 14px;border-top:1px solid var(--line);background:rgba(7,11,20,.7)}
+figure.shot figcaption b{color:var(--cyan);font-weight:600;margin-right:8px}
+/* hero */
+.hero{min-height:100vh;padding:120px 0 70px;display:flex;align-items:center;overflow:hidden;background:radial-gradient(1000px 600px at 75% 40%,rgba(59,130,246,.16),transparent 60%),radial-gradient(700px 500px at 10% 90%,rgba(34,211,238,.08),transparent 60%)}
+#particles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.kick{font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);display:flex;gap:10px;align-items:center}
+.kick::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(52,211,153,.18)}
+.hero h1{font:700 clamp(36px,5.4vw,70px)/1.0 var(--hd);letter-spacing:-.03em;margin:22px 0 18px}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(.5em);animation:up .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*70ms + .15s)}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--blue),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes up{to{opacity:1;transform:none}}
+.sub{font:500 15px var(--bd);color:var(--mut);border-left:2px solid var(--cyan);padding-left:14px}
+.sum{margin-top:20px;color:#c8d3e3;max-width:56ch}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.stack span{font:500 12.5px var(--bd);padding:7px 12px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.03)}
+.stack span b{color:var(--cyan);font:600 10px var(--mono);margin-right:6px}
+.hcta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 14px var(--bd);text-decoration:none;padding:13px 20px;border-radius:10px;border:1px solid var(--line2);transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:rgba(255,255,255,.05)}
+.btn.pri{background:linear-gradient(135deg,var(--blue),var(--cyan));color:#04101e;border:0}
+.tower{position:relative;aspect-ratio:1/1;max-width:600px;justify-self:end;width:100%}
+.tower .frame{position:absolute;inset:0;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#f4f6f8,#dfe5ea);border:1px solid var(--line2);box-shadow:0 40px 90px rgba(0,0,0,.5)}
+.tower .frame img{width:100%;height:100%;object-fit:cover;filter:saturate(.9)}
+.scan{position:absolute;left:0;right:0;height:22%;background:linear-gradient(180deg,transparent,rgba(34,211,238,.22),transparent);animation:scan 6s linear infinite;mix-blend-mode:multiply}
+@keyframes scan{from{top:100%}to{top:-22%}}
+.tower svg.flow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.flow path{fill:none;stroke-width:2;stroke-dasharray:6 10;animation:dash 2.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-64}}
+.lbl{position:absolute;font:500 12px var(--bd);background:rgba(7,11,20,.88);border:1px solid var(--line2);padding:8px 11px;border-radius:9px;backdrop-filter:blur(6px);animation:float 6s ease-in-out infinite;white-space:nowrap}
+.lbl b{display:block;font:600 16px var(--hd);color:#fff}
+.lbl small{color:var(--mut);font-size:11px}
+.lbl::before{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 4px rgba(34,211,238,.2);left:-4px;top:50%;margin-top:-4px}
+@keyframes float{50%{transform:translateY(-8px)}}
+.rep{position:absolute;bottom:-34px;right:0;font:500 11px var(--mono);color:var(--dim)}
+/* kpis */
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:70px}
+.kpi{background:var(--bg2);padding:22px 20px}
+.kpi b{display:block;font:600 clamp(24px,2.6vw,34px)/1 var(--hd);color:#fff}
+.kpi b.or{color:var(--orange)}
+.kpi span{display:block;color:var(--mut);font-size:12.5px;margin-top:8px;line-height:1.4}
+/* building story */
+.story{display:grid;grid-template-columns:280px 1fr 260px;gap:36px;margin-top:56px}
+.steps{display:flex;flex-direction:column;gap:0}
+.step{padding:22px 0 22px 18px;border-left:2px solid var(--line);opacity:.45;transition:opacity .4s,border-color .4s;cursor:pointer;min-height:38vh}
+.step.on{opacity:1;border-color:var(--cyan)}
+.step i{font:600 11px var(--mono);color:var(--cyan);font-style:normal}
+.step h3{margin:6px 0 8px}
+.step p{font-size:14px;color:var(--mut)}
+.stage{position:sticky;top:96px;height:min(72vh,640px);border-radius:16px;overflow:hidden;border:1px solid var(--line2);background:#eef1f4}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:18px;opacity:0;transform:scale(1.04);transition:opacity .7s,transform 1.1s}
+.stage img.on{opacity:1;transform:none}
+.stage .cap{position:absolute;left:12px;bottom:12px;font:500 11.5px var(--mono);background:rgba(7,11,20,.85);color:#cfe2f5;padding:6px 10px;border-radius:7px}
+.stage .zoom{position:absolute;right:12px;top:12px;background:rgba(7,11,20,.85);color:#fff;border:1px solid var(--line2);border-radius:8px;font:500 12px var(--bd);padding:7px 10px;cursor:pointer}
+.parts{position:sticky;top:96px;align-self:start}
+.parts h4{font:600 11px var(--mono);letter-spacing:.12em;color:var(--dim);text-transform:uppercase;margin-bottom:12px}
+.parts li{list-style:none;padding:12px 0;border-bottom:1px solid var(--line);font-size:13.5px;transition:color .3s}
+.parts li b{display:block;font:600 14px var(--hd);color:var(--txt)}
+.parts li span{color:var(--mut);font-size:12.5px}
+.parts li.hi b{color:var(--cyan)}
+.lvl{display:flex;flex-direction:column-reverse;gap:2px;margin-top:16px}
+.lvl i{height:5px;border-radius:2px;background:rgba(148,170,210,.18);transition:background .4s}
+.lvl i.on{background:var(--cyan)}
+/* workflow */
+.flowwrap{margin-top:56px;position:relative}
+.nodes{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;position:relative}
+.node{position:relative;background:var(--bg3);border:1px solid var(--line2);border-radius:12px;padding:16px 12px;text-align:left;cursor:pointer;color:var(--txt);font:inherit;transition:border-color .3s,transform .3s,background .3s}
+.node:hover{transform:translateY(-3px)}
+.node[aria-pressed=true]{border-color:var(--cyan);background:linear-gradient(180deg,rgba(34,211,238,.12),rgba(34,211,238,.02))}
+.node i{font:600 10px var(--mono);color:var(--dim);font-style:normal}
+.node b{display:block;font:600 14px var(--hd);margin-top:6px}
+.node small{display:block;color:var(--mut);font-size:11.5px;margin-top:4px}
+.node::after{content:"";position:absolute;top:50%;right:-11px;width:10px;height:2px;background:linear-gradient(90deg,var(--cyan),transparent);opacity:.7}
+.node:last-child::after{display:none}
+.pulse{position:absolute;top:-6px;height:3px;width:12%;border-radius:3px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);animation:pl 4s linear infinite}
+@keyframes pl{from{left:0}to{left:88%}}
+.panel{display:grid;grid-template-columns:1fr 1.15fr;gap:28px;margin-top:22px;padding:28px}
+.panel dl{display:grid;gap:16px}
+.panel dt{font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.panel dd{font-size:15px;color:#d5deea;margin-top:4px}
+.panel h3{font-size:26px;margin-bottom:6px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+.stat{padding:18px;border-radius:12px;background:var(--bg3);border:1px solid var(--line)}
+.stat b{font:600 26px var(--hd)}
+.stat span{display:block;font-size:12.5px;color:var(--mut)}
+/* code */
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:48px;align-items:start}
+.twocol>*,.panel>*,.mlgrid>*,.dash>*,.hero .wrap>*{min-width:0}
+pre.code{font:500 13px/1.7 var(--mono);background:#060a12;border:1px solid var(--line2);border-radius:12px;padding:20px 22px;overflow-x:auto;color:#c9d6e8}
+.code .k{color:#7aa2ff}.code .s{color:#7ee0b5}.code .c{color:#5d6f88}.code .f{color:#f6c177}.code .n{color:#ff9e64}
+.codehd{display:flex;justify-content:space-between;font:500 11.5px var(--mono);color:var(--dim);margin-bottom:8px}
+.tbls{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
+.tbl{padding:14px;border-radius:10px;border:1px solid var(--line);background:var(--bg3);font:500 12.5px var(--mono)}
+.tbl b{display:block;color:var(--cyan);font-weight:600;margin-bottom:4px}
+.tbl span{color:var(--mut)}
+.join{text-align:center;color:var(--mut);font:500 12px var(--mono);margin-top:12px}
+.role{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+.role div{padding:16px;border-radius:12px;border:1px solid var(--line)}
+.role b{font:600 13px var(--mono);color:var(--cyan)}
+.role p{font-size:14px;color:var(--mut);margin-top:4px}
+/* charts */
+.chart{background:var(--bg3);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.chart h4{font:600 14px var(--hd);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.chart h4 small{font:500 11.5px var(--mono);color:var(--dim)}
+.chart svg{width:100%;height:auto;display:block;margin-top:12px}
+.axis{stroke:rgba(148,170,210,.18);stroke-width:1}
+.axt{fill:#6c7d96;font:500 10px var(--mono)}
+.seg{display:inline-flex;padding:3px;border-radius:10px;background:#060a12;border:1px solid var(--line2)}
+.seg button{font:600 12.5px var(--bd);color:var(--mut);background:none;border:0;padding:8px 14px;border-radius:8px;cursor:pointer}
+.seg button[aria-pressed=true]{background:rgba(255,255,255,.09);color:#fff}
+.funnel{display:grid;gap:10px;margin-top:16px}
+.fbar{position:relative;height:46px;border-radius:9px;background:rgba(148,170,210,.08);overflow:hidden}
+.fbar i{position:absolute;inset:0 auto 0 0;width:0;border-radius:9px;background:linear-gradient(90deg,rgba(59,130,246,.55),rgba(34,211,238,.55));transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.fbar span{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 14px;font-size:13px}
+.fbar span b{font:600 15px var(--hd)}
+/* ml */
+.mlhead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-top:48px}
+.verdict{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.vcard{padding:24px;border-radius:var(--r);border:1px solid var(--line2);background:var(--bg3);position:relative;overflow:hidden}
+.vcard.win{border-color:rgba(52,211,153,.45)}
+.vcard.warn{border-color:rgba(251,146,60,.45)}
+.vcard small{font:600 11px var(--mono);color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
+.vcard h3{font-size:22px;margin:8px 0}
+.vcard .big{font:700 44px/1 var(--hd)}
+.vcard.win .big{color:var(--green)}.vcard.warn .big{color:var(--orange)}
+.vcard p{color:var(--mut);font-size:14px;margin-top:8px}
+.mlgrid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-top:16px}
+.bars{display:grid;gap:10px;margin-top:14px}
+.brow{display:grid;grid-template-columns:150px 1fr 64px;gap:10px;align-items:center;font-size:13px}
+.brow .tr{height:16px;border-radius:5px;background:rgba(148,170,210,.08);overflow:hidden}
+.brow .tr i{display:block;height:100%;width:0;border-radius:5px;background:var(--blue);transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.brow.best .tr i{background:var(--green)}
+.brow.best{color:#fff;font-weight:600}
+.brow em{font:600 12.5px var(--mono);font-style:normal;text-align:right}
+.rings{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.ring{text-align:center;font-size:11.5px;color:var(--mut)}
+.ring svg{width:74px;height:74px;margin:0 auto 4px}
+.ring text{fill:#fff;font:600 13px var(--hd)}
+.ring.best text{fill:var(--green)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+table.mt{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:12px}
+table.mt th,table.mt td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right}
+table.mt th:first-child,table.mt td:first-child{text-align:left}
+table.mt th{font:600 11px var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+table.mt tr.best td{color:var(--green);font-weight:600}
+/* dashboard */
+.dtabs{display:flex;gap:8px;margin-top:44px;flex-wrap:wrap}
+.dtabs button{font:600 13px var(--bd);color:var(--mut);background:var(--bg3);border:1px solid var(--line2);padding:12px 16px;border-radius:10px;cursor:pointer;text-align:left}
+.dtabs button i{display:block;font:600 10px var(--mono);color:var(--dim);font-style:normal}
+.dtabs button[aria-selected=true]{color:#fff;border-color:var(--cyan);background:linear-gradient(180deg,rgba(34,211,238,.12),transparent)}
+.dash{display:grid;grid-template-columns:1fr 300px;gap:22px;margin-top:16px}
+.screen{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line2);background:#0d1525;cursor:zoom-in;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.screen img{width:100%;transition:opacity .45s}
+.screen .chrome{display:flex;gap:6px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);font:500 11px var(--mono);color:var(--dim)}
+.screen .chrome i{width:9px;height:9px;border-radius:50%;background:#2a3446}
+.dinfo h3{font-size:22px}
+.dinfo p{color:var(--mut);font-size:14.5px;margin-top:10px}
+.dinfo ul{margin-top:14px;display:grid;gap:8px}
+.dinfo li{list-style:none;font-size:13.5px;padding-left:16px;position:relative}
+.dinfo li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:2px;background:var(--cyan)}
+/* bim link */
+.link3{display:grid;grid-template-columns:1fr 120px 1fr;gap:0;align-items:center;margin-top:48px}
+.link3 .mid{position:relative;height:100%;min-height:120px}
+.link3 .mid svg{position:absolute;inset:0;width:100%;height:100%}
+.link3 .mid span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:600 10px var(--mono);color:var(--cyan);background:var(--bg);padding:4px 6px;border:1px solid var(--line2);border-radius:6px;white-space:nowrap}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.cols3 .card{padding:20px}
+.cols3 .card p{color:var(--mut);font-size:14px;margin-top:6px}
+.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+.levels div{padding:16px;border-radius:12px;border:1px dashed var(--line2);font-size:13px;color:var(--mut)}
+.levels div b{display:block;color:var(--txt);font:600 14px var(--hd);margin-bottom:4px}
+.levels div.here{border:1px solid var(--cyan);background:rgba(34,211,238,.06)}
+.levels div.here b{color:var(--cyan)}
+/* applications */
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:48px}
+.app{padding:24px;border-radius:var(--r);border:1px solid var(--line);background:var(--bg3);transition:transform .3s,border-color .3s}
+.app:hover{transform:translateY(-4px);border-color:var(--line2)}
+.app .ico{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;background:rgba(59,130,246,.12);margin-bottom:16px}
+.app h3{font-size:17px;margin:10px 0 8px}
+.app p{font-size:13.5px;color:var(--mut)}
+.eq{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:40px;padding:26px;border-radius:var(--r);border:1px dashed rgba(251,146,60,.4)}
+.eq div{padding:14px 18px;border-radius:12px;background:var(--bg3);border:1px solid var(--line2);font:600 14px var(--hd);text-align:center}
+.eq div small{display:block;font:500 11px var(--mono);color:var(--dim);margin-top:4px}
+.eq b{font:600 22px var(--hd);color:var(--dim)}
+.eq div.res{border-color:rgba(251,146,60,.6);color:var(--orange)}
+/* tech matrix */
+.matrix{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:48px}
+.tool{padding:24px;border-radius:var(--r);border:1px solid var(--line2);background:linear-gradient(180deg,rgba(59,130,246,.08),transparent 60%),var(--bg3)}
+.tool .tl{display:flex;align-items:center;gap:12px}
+.tool .tl svg{flex:0 0 40px}
+.tool small{font:600 10.5px var(--mono);color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
+.tool h3{font-size:18px}
+.tool p{color:var(--mut);font-size:13.5px;margin-top:12px}
+.tool ul{margin-top:10px}
+.tool li{list-style:none;font-size:12.5px;color:#c4cfdf;padding:4px 0;border-top:1px solid var(--line)}
+.sec2{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;align-items:center}
+.sec2 b{font:600 11px var(--mono);color:var(--dim);letter-spacing:.1em;text-transform:uppercase;margin-right:6px}
+.sec2 span{font:500 12.5px var(--bd);padding:6px 11px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+/* footer */
+footer{padding:70px 0 40px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:var(--txt)}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(3,6,12,.94);display:none;align-items:center;justify-content:center;padding:4vw;cursor:zoom-out}
+.lb.on{display:flex}
+.lb img{max-height:86vh;width:auto;border-radius:10px;background:#fff}
+.lb p{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#cfd8e6;font:500 13px var(--mono)}
+.lb button{position:absolute;top:18px;right:22px;background:none;border:1px solid var(--line2);color:#fff;border-radius:8px;padding:8px 12px;font:600 13px var(--bd);cursor:pointer}
+/* responsive */
+@media(max-width:1100px){.story{grid-template-columns:1fr}.parts{display:none}.step{min-height:auto}.stage{top:70px;height:52vh;z-index:2}
+.nodes{grid-template-columns:repeat(4,1fr)}.node:nth-child(4)::after{display:none}.apps,.matrix{grid-template-columns:repeat(2,1fr)}.kpis{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:860px){.hero .wrap,.panel,.twocol,.mlgrid,.dash,.verdict{grid-template-columns:1fr}.tower{justify-self:center;max-width:460px}
+.link3{grid-template-columns:1fr}.link3 .mid{min-height:70px}.levels,.cols3{grid-template-columns:1fr 1fr}section{padding:84px 0}.tnav{display:none}}
+@media(max-width:560px){.kpis{grid-template-columns:repeat(2,1fr)}.nodes{grid-template-columns:repeat(2,1fr)}.node::after{display:none}.apps,.matrix,.levels,.cols3,.stats,.tbls,.role{grid-template-columns:1fr}.brow{grid-template-columns:110px 1fr 56px}.rings{grid-template-columns:repeat(2,1fr)}.lbl{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero h1 .w{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+<style id="pf-dock-css">
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+::view-transition-group(pf-dock){animation:none}
+::view-transition-group(pf-pill){animation-duration:.45s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+.pf-dock{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9990;view-transition-name:pf-dock;display:flex;align-items:center;gap:2px;padding:6px;border-radius:999px;background:rgba(9,14,25,.9);border:1px solid rgba(148,170,210,.26);box-shadow:0 18px 50px rgba(4,8,16,.38),inset 0 1px 0 rgba(255,255,255,.06);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);font:500 13px/1.2 Inter,system-ui,sans-serif}
+.pf-dock>span{color:#7d8ba1;font:600 10px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;padding:0 10px 0 12px}
+.pf-dock a{position:relative;display:flex;align-items:center;gap:8px;color:#cfd8e6;text-decoration:none;padding:9px 15px;border-radius:999px;white-space:nowrap;transition:background .2s,color .2s}
+.pf-dock a i{width:7px;height:7px;border-radius:50%;background:var(--pc);box-shadow:0 0 0 3px color-mix(in srgb,var(--pc) 22%,transparent);flex:0 0 7px}
+.pf-dock a:hover{background:rgba(255,255,255,.09);color:#fff}
+.pf-dock a:focus-visible{outline:2px solid #22d3ee;outline-offset:2px}
+.pf-dock a[aria-current]{color:#04101e;font-weight:600;background:none}
+.pf-dock a[aria-current]::before{content:"";position:absolute;inset:0;border-radius:999px;background:linear-gradient(135deg,#3b82f6,#22d3ee);view-transition-name:pf-pill;z-index:-1}
+.pf-dock a[aria-current] i{background:#04101e;box-shadow:none}
+.pf-dock a{isolation:isolate}
+.pf-dock .s{display:none}
+.pf-dock-sp{height:82px}
+@media(max-width:720px){.pf-dock{left:8px;right:8px;transform:none;bottom:10px;justify-content:space-between}.pf-dock>span{display:none}.pf-dock a{flex:1;justify-content:center;padding:10px 4px;font-size:12px;gap:6px}.pf-dock a i{display:none}.pf-dock .l{display:none}.pf-dock .s{display:inline}}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}.pf-dock a{transition:none}}
+@media print{.pf-dock,.pf-dock-sp{display:none}}
+</style></head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="back" href="#top" aria-label="Sharj Tirumalasetti, MSc Research portfolio, back to top"><b>ST</b><span>Sharj Tirumalasetti<small>MSc Research portfolio</small></span></a>
+    <nav class="tnav" aria-label="Case study sections">
+      <a href="#building"><i>01</i>Building</a><a href="#workflow"><i>02</i>Workflow</a><a href="#sql"><i>03</i>MySQL</a><a href="#python"><i>04</i>Python</a><a href="#ml"><i>05</i>Machine learning</a><a href="#powerbi"><i>06</i>Power BI</a><a href="#bim"><i>07</i>BIM</a><a href="#apps"><i>08</i>Applications</a><a href="#tools"><i>09</i>Contribution</a>
+    </nav>
+  </div>
+</header>
+<div id="prog" aria-hidden="true"></div>
+
+
+<main id="main">
+<!-- HERO -->
+<section class="hero" id="top">
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="grid-bg"></div>
+  <div class="wrap">
+    <div>
+      <p class="kick">MSc Dissertation · Coventry University · 2026</p>
+      <h1><span class="w" style="--i:0">Prediction</span> <span class="w" style="--i:1">of</span> <span class="w" style="--i:2"><em>Electricity</em></span> <span class="w" style="--i:3"><em>Load</em></span> <span class="w" style="--i:4">and</span> <span class="w" style="--i:5">Cooling</span> <span class="w" style="--i:6">Demand</span> <span class="w" style="--i:7">Using</span> <span class="w" style="--i:8">BIM</span> <span class="w" style="--i:9">Visualisations</span></h1>
+      <p class="sub">A Data-Driven Building Energy Prediction Framework | MSc Construction Management with BIM | Coventry University</p>
+      <p class="sum">Hourly meter data from a 21-storey educational building, integrated in MySQL, validated in Python and used to test whether machine learning can predict the next hour of electricity and chilled-water demand better than simply repeating the current reading. Results are communicated through a four-page Power BI dashboard and a representative Revit 2027 model.</p>
+      <div class="stack" aria-label="Technology stack"><span><b>DB</b>MySQL Workbench</span><span><b>PY</b>Python · Google Colab</span><span><b>ML</b>scikit-learn</span><span><b>BI</b>Power BI</span><span><b>BIM</b>Revit 2027</span></div>
+      <div class="hcta"><a class="btn pri" href="#ml">See the results →</a><a class="btn" href="#building">Explore the building</a></div>
+    </div>
+    <div class="tower rv" aria-label="Representative Revit 2027 model of the 21-storey educational building">
+      <div class="frame"><img src="assets/revit-3d-tower.webp" width="1470" height="1406" alt="Revit 2027 3D view of the 21-storey concrete-framed teaching tower on its site topography with piled foundation" fetchpriority="high"><div class="scan" aria-hidden="true"></div></div>
+      <svg class="flow" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M30 84 C 30 60, 28 40, 30 8" stroke="#22d3ee" vector-effect="non-scaling-stroke"/>
+        <path d="M54 82 C 56 60, 54 36, 55 6" stroke="#3b82f6" vector-effect="non-scaling-stroke" style="animation-duration:3.1s"/>
+        <path d="M78 74 C 76 56, 78 38, 77 14" stroke="#34d399" vector-effect="non-scaling-stroke" style="animation-duration:2.7s"/>
+      </svg>
+      <div class="lbl" style="left:-6%;top:12%"><b>21 storeys</b><small>Foundation, GF, L01–L20, roof</small></div>
+      <div class="lbl" style="right:-4%;top:38%;animation-delay:-2s"><b>≈ 38,000 m²</b><small>Teaching tower, built 1970</small></div>
+      <div class="lbl" style="left:4%;bottom:14%;animation-delay:-4s"><b>2 meters</b><small>Electricity · chilled water</small></div>
+      <p class="rep">Representative, assumption-based Revit model · not a digital twin</p>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="kpis rv" aria-label="Key project statistics">
+    <div class="kpi"><b data-count="1219">0</b><span>hourly analytical records</span></div>
+    <div class="kpi"><b data-count="16">0</b><span>columns, no duplicate or missing cells</span></div>
+    <div class="kpi"><b data-count="1095">0</b><span>exact one-hour prediction pairs</span></div>
+    <div class="kpi"><b data-count="123">0</b><span>temporal gaps found</span></div>
+    <div class="kpi"><b data-count="406">0</b><span>day gap in the time series</span></div>
+    <div class="kpi"><b class="or" data-count="43.8" data-dec="1" data-pre="−" data-suf="%">0</b><span>electricity error vs persistence (Random Forest)</span></div>
+  </div>
+</div>
+
+<!-- 01 BUILDING -->
+<section id="building">
+  <div class="wrap">
+    <p class="eyebrow"><i>01</i>The building</p>
+    <h2 class="rv">A 21-storey teaching tower, modelled in Revit 2027</h2>
+    <p class="lead rv">The energy data come from an anonymised educational building in the open Building Data Genome Project 2. No drawings exist, so I built a representative model from the verified metadata and stated assumptions to give the data a recognisable building. Scroll to take it apart.</p>
+    <div class="story">
+      <div class="steps" id="steps">
+        <div class="step on" data-img="0" data-lv="21"><i>01 · Massing</i><h3>The whole building</h3><p>21 storeys on site topography. The 3D view conveys scale and massing before any data is shown.</p></div>
+        <div class="step" data-img="1" data-lv="21"><i>02 · Levels and foundation</i><h3>Foundation, GF, Levels 01–20, roof</h3><p>Elevation with level datums and a piled foundation, assuming about 3.5 m floor to floor.</p></div>
+        <div class="step" data-img="2" data-lv="0"><i>03 · Structure</i><h3>Grid, columns and slabs</h3><p>A 6 m structural grid numbered 1–14, concrete columns, framing and slabs around a central core.</p></div>
+        <div class="step" data-img="3" data-lv="0"><i>04 · Envelope</i><h3>Repeated façade</h3><p>Front elevation showing the repeated façade typical of 1970s teaching towers, with the core expressed.</p></div>
+        <div class="step" data-img="4" data-lv="1"><i>05 · Typical floor</i><h3>Teaching floor around a core</h3><p>Level 01 layout with room labels, stairs, lifts, toilets and risers grouped in the central core.</p></div>
+        <div class="step" data-img="5" data-lv="0"><i>06 · Method</i><h3>Modelling sequence</h3><p>Levels → piles → grid → columns, framing, slabs → core → envelope → typical floor → views.</p></div>
+      </div>
+      <div class="stage" id="stage">
+        <img class="on" src="assets/revit-3d-tower.webp" alt="3D view of the tower with site topography" data-cap="T-01 · 3D view with site topography" loading="lazy">
+        <img src="assets/revit-elevation-levels.webp" alt="Elevation showing level arrangement and pile foundation" data-cap="T-02 · Elevation, levels and piles" loading="lazy">
+        <img src="assets/revit-structural-plan.webp" alt="Structural floor plan with grid, columns and slabs" data-cap="T-03 · Structural plan, grid 1–14" loading="lazy">
+        <img src="assets/revit-front-elevation.webp" alt="Front elevation with repeated façade" data-cap="T-04 · Front elevation" loading="lazy">
+        <img src="assets/revit-typical-floor-plan.webp" alt="Typical floor plan with stairs, lifts and risers" data-cap="T-05 · Typical floor plan, Level 01" loading="lazy">
+        <img src="assets/revit-modelling-sequence.webp" alt="Revit 2027 modelling sequence diagram" data-cap="T-06 · Revit 2027 modelling sequence" loading="lazy">
+        <span class="cap" id="stagecap">T-01 · 3D view with site topography</span>
+        <button class="zoom" id="stagezoom" aria-label="Enlarge current model view">Enlarge ⤢</button>
+      </div>
+      <aside class="parts" aria-label="Model parts">
+        <h4>Parts of the model</h4>
+        <ul id="partlist">
+          <li data-s="0"><b>Use</b><span>College classroom (BDG2 metadata)</span></li>
+          <li data-s="1"><b>21 storeys · ≈38,000 m² · 1970</b><span>Verified BDG2 metadata</span></li>
+          <li data-s="1"><b>Piled foundation</b><span>Representative</span></li>
+          <li data-s="2"><b>6 m grid, axes 1–14</b><span>Assumption</span></li>
+          <li data-s="2"><b>Concrete frame and slabs</b><span>Columns, framing, slabs</span></li>
+          <li data-s="3"><b>Envelope and façade</b><span>Repeated typical bay</span></li>
+          <li data-s="4"><b>Central core</b><span>Stairs, lifts, toilets, risers</span></li>
+        </ul>
+        <div class="lvl" id="lvl" aria-hidden="true"></div>
+      </aside>
+    </div>
+    <p class="note">Representative visualisation: verified metadata plus stated assumptions. It is not an as-built model or a digital twin, and no Revit geometry or parameter was used as an input to the prediction models.</p>
+  </div>
+</section>
+
+<!-- 02 WORKFLOW -->
+<section id="workflow" style="background:var(--bg2)">
+  <div class="grid-bg"></div>
+  <div class="wrap">
+    <p class="eyebrow"><i>02</i>Data engineering workflow</p>
+    <h2 class="rv">From raw meter files to a dashboard, one tool per job</h2>
+    <p class="lead rv">Select a step to see the tool, what I used it for and what it produced.</p>
+    <div class="flowwrap">
+      <div class="pulse" aria-hidden="true"></div>
+      <div class="nodes" role="group" aria-label="Workflow steps" id="nodes"></div>
+      <div class="panel card" id="panel" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 SQL -->
+<section id="sql">
+  <div class="wrap">
+    <p class="eyebrow"><i>03</i>MySQL Workbench and SQL</p>
+    <h2 class="rv">A traceable database before any modelling</h2>
+    <p class="lead rv">Four BDG2 files were imported into <span class="mono">building_energy_db</span> as separate staging tables and joined on timestamp by explicit queries, so every step can be inspected and repeated.</p>
+    <div class="twocol">
+      <div class="rv">
+        <div class="codehd"><span>building_energy_db · representative query</span><span>SQL</span></div>
+<pre class="code" aria-label="Representative SQL integration query"><span class="k">CREATE TABLE</span> rene_energy_final <span class="k">AS</span>
+<span class="k">SELECT</span> e.timestamp,
+       e.electricity_reading,
+       c.chilledwater_reading,
+       w.airTemperature, w.dewTemperature
+<span class="k">FROM</span>   electricity e
+<span class="k">JOIN</span>   chilledwater c <span class="k">USING</span> (timestamp)
+<span class="k">LEFT JOIN</span> weather_clean w <span class="k">USING</span> (timestamp);  <span class="c">-- one row per hour</span></pre>
+        <div class="tbls" aria-label="Database tables">
+          <div class="tbl"><b>metadata</b><span>building attributes</span></div>
+          <div class="tbl"><b>electricity</b><span>cleaned meter, kWh</span></div>
+          <div class="tbl"><b>chilledwater</b><span>cleaned meter, kWh</span></div>
+          <div class="tbl"><b>weather_clean</b><span>duplicates and BOM removed</span></div>
+        </div>
+        <p class="join">↓ joined on timestamp ↓</p>
+        <div class="tbl" style="margin-top:10px;border-color:var(--cyan)"><b>rene_energy_final</b><span>1,219 rows × 16 columns → exported to Python</span></div>
+        <p class="note">Fixes made in SQL: a byte-order mark in the weather header, duplicate weather timestamps, an empty column, and MySQL error 1292 caused by the floor count stored as the text "21.0". Row counts were checked at every stage.</p>
+      </div>
+      <figure class="shot rv" data-full="assets/mysql-workbench.webp"><img src="assets/mysql-workbench.webp" width="1800" height="1012" loading="lazy" alt="MySQL Workbench showing the building_energy_db tables and a weather import check"><figcaption><b>D-01</b>MySQL Workbench · building_energy_db</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 04 PYTHON -->
+<section id="python" style="background:var(--bg2)">
+  <div class="wrap">
+    <p class="eyebrow"><i>04</i>Python and data analytics</p>
+    <h2 class="rv">Clean-looking data still had gaps</h2>
+    <p class="lead rv">The table had no missing cells, but missing hours are absent rows. Python in Google Colab found them, built honest one-hour targets and ran the experiments.</p>
+    <div class="role rv"><div><b>SQL</b><p>Data integration and database organisation.</p></div><div><b>Python</b><p>Validation, preparation, feature engineering and machine learning.</p></div></div>
+    <div class="twocol">
+      <div class="chart rv">
+        <h4>Historical consumption, 1,219 hourly records <span class="seg" role="group" aria-label="Choose energy stream"><button aria-pressed="true" data-h="e">Electricity</button><button aria-pressed="false" data-h="c">Chilled water</button></span></h4>
+        <svg id="histsvg" viewBox="0 0 640 260" role="img" aria-label="Line chart of historical consumption, broken at gaps"></svg>
+        <p class="legend"><span>Lines break where hours are missing. The 406-day gap separates January 2016 from March–April 2017.</span></p>
+      </div>
+      <div class="chart rv">
+        <h4>From records to valid prediction pairs <small>exact timestamp matching</small></h4>
+        <div class="funnel" id="funnel">
+          <div class="fbar"><i data-w="100"></i><span>Analytical records<b>1,219</b></span></div>
+          <div class="fbar"><i data-w="89.8"></i><span>Exact one-hour pairs<b>1,095</b></span></div>
+          <div class="fbar"><i data-w="71.9"></i><span>Training (to 2 Apr 2017)<b>876</b></span></div>
+          <div class="fbar"><i data-w="18"></i><span>Test, 2–16 Apr 2017<b>219</b></span></div>
+        </div>
+        <p class="legend" style="margin-top:12px">124 records had no reading exactly one hour later. A simple row shift would have paired them with readings up to 406 days later. The 219 test observations are not consecutive hours.</p>
+      </div>
+    </div>
+    <div class="twocol">
+      <div class="rv">
+        <div class="codehd"><span>energy_prediction_experiment.py · from the project script</span><span>Python</span></div>
+<pre class="code" aria-label="Python code for exact one-hour target construction">m[<span class="s">'target_timestamp'</span>] = m[<span class="s">'current_timestamp'</span>] + pd.<span class="f">Timedelta</span>(hours=<span class="n">1</span>)
+m[<span class="s">'target'</span>] = series.<span class="f">reindex</span>(m[<span class="s">'target_timestamp'</span>]).values  <span class="c"># exact timestamp match, not shift(-1)</span>
+m = m.<span class="f">dropna</span>(subset=[<span class="s">'target'</span>])  <span class="c"># keep only genuine one-hour pairs</span></pre>
+        <div class="stats">
+          <div class="stat"><b>66</b><span>two-hour gaps</span></div>
+          <div class="stat"><b>37</b><span>three-hour gaps</span></div>
+          <div class="stat"><b>20</b><span>gaps of 4 h or longer</span></div>
+        </div>
+        <p class="note">Features at hour t: current reading, exact 1, 2, 3 and 24-hour lags, calendar variables and the other meter. Weather was excluded because a spot-check against the source showed misaligned values.</p>
+      </div>
+      <figure class="shot rv" data-full="assets/colab-inspection.webp"><img src="assets/colab-inspection.webp" width="1800" height="983" loading="lazy" alt="Google Colab inspection of the 1,219 by 16 dataset"><figcaption><b>D-02</b>Google Colab · dataset inspection</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 05 ML -->
+<section id="ml">
+  <div class="grid-bg"></div>
+  <div class="wrap">
+    <p class="eyebrow"><i>05</i>Machine learning and predictive analytics</p>
+    <h2 class="rv">Machine learning helped one stream and not the other</h2>
+    <p class="lead rv">Random Forest, Extra Trees and Histogram Gradient Boosting were compared with persistence (next hour = current hour) on the same 219 test observations.</p>
+    <div class="verdict">
+      <div class="vcard win rv"><small>Electricity</small><h3>Random Forest wins</h3><div class="big">−43.8%</div><p>MAE fell from 39.25 to 22.04 kWh. The model anticipates the daily start-up and shut-down that persistence always misses by an hour.</p></div>
+      <div class="vcard warn rv"><small>Chilled water</small><h3>Persistence wins</h3><div class="big">13.34 kWh</div><p>No model beat the current reading. Training data were mostly winter, testing was spring, and weather was unavailable.</p></div>
+    </div>
+    <div class="mlhead">
+      <div class="seg" role="group" aria-label="Choose energy stream"><button aria-pressed="true" data-s="electricity">Electricity</button><button aria-pressed="false" data-s="chilledwater">Chilled water</button></div>
+      <div class="seg" role="group" aria-label="Choose model for actual versus predicted"><button aria-pressed="false" data-m="persistence">Persistence</button><button aria-pressed="true" data-m="rf">Random Forest</button><button aria-pressed="false" data-m="et">Extra Trees</button><button aria-pressed="false" data-m="hgb">HGB</button></div>
+    </div>
+    <div class="chart" style="margin-top:14px">
+      <h4><span id="avptitle">Actual vs predicted, electricity</span><small id="avpsub">2–16 April 2017 · 219 test observations · kWh</small></h4>
+      <svg id="avp" viewBox="0 0 1000 300" role="img" aria-label="Actual versus predicted consumption"></svg>
+      <p class="legend"><span><i style="background:#e8eef7"></i>Actual</span><span><i style="background:#22d3ee"></i><span id="avpmodel">Random Forest</span> prediction</span><span>Breaks mark missing hours.</span></p>
+    </div>
+    <div class="mlgrid">
+      <div class="chart"><h4>MAE (kWh) <small>lower is better</small></h4><div class="bars" id="maebars"></div><h4 style="margin-top:22px">RMSE (kWh) <small>penalises large misses</small></h4><div class="bars" id="rmsebars"></div></div>
+      <div class="chart"><h4>R² <small>alone it can mislead</small></h4><div class="rings" id="rings"></div>
+        <table class="mt" id="mtable" aria-label="Model results"></table></div>
+    </div>
+    <p class="note">A high R² is not enough: persistence already reaches 0.919 for electricity. That is why every model is judged by its change in error against persistence.</p>
+  </div>
+</section>
+
+<!-- 06 POWER BI -->
+<section id="powerbi" style="background:var(--bg2)">
+  <div class="wrap">
+    <p class="eyebrow"><i>06</i>Power BI dashboard</p>
+    <h2 class="rv">Four pages for a facilities team</h2>
+    <p class="lead rv">Built from the verified outputs. Its measures recompute the metrics from the prediction file, which caught and corrected a card that summed instead of averaging. It is a historical analytical dashboard, not a live BMS feed.</p>
+    <div class="dtabs" role="tablist" aria-label="Dashboard pages" id="dtabs"></div>
+    <div class="dash">
+      <div class="screen" id="dscreen" role="tabpanel"><div class="chrome"><i></i><i></i><i></i><span id="dfile">Educational_Establishment_Energy_Dashboard.pbix</span></div><img id="dimg" src="assets/powerbi-p1-overview.webp" width="1800" height="1012" alt="" loading="lazy"></div>
+      <div class="dinfo" id="dinfo"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 BIM -->
+<section id="bim">
+  <div class="wrap">
+    <p class="eyebrow"><i>07</i>BIM and data visualisation</p>
+    <h2 class="rv">The model gives the numbers a building</h2>
+    <p class="lead rv">An anonymous meter code becomes a recognisable tower on the dashboard's first page. The model sits in a separate visual stream; it does not feed the analysis.</p>
+    <div class="link3 rv">
+      <figure class="shot" data-full="assets/revit-interface-3d.webp"><img src="assets/revit-interface-3d.webp" width="1800" height="943" loading="lazy" alt="Revit 2027 interface with the 3D model"><figcaption><b>Revit 2027</b>Representative model</figcaption></figure>
+      <div class="mid" aria-hidden="true"><svg viewBox="0 0 120 120" preserveAspectRatio="none"><path d="M0 60 H120" stroke="#22d3ee" stroke-width="2" stroke-dasharray="6 8" fill="none" vector-effect="non-scaling-stroke"><animate attributeName="stroke-dashoffset" from="0" to="-56" dur="2s" repeatCount="indefinite"/></path></svg><span>image only</span></div>
+      <figure class="shot" data-full="assets/powerbi-p1-overview.webp"><img src="assets/powerbi-p1-overview.webp" width="1800" height="1012" loading="lazy" alt="Power BI building overview page showing the Revit image"><figcaption><b>Power BI</b>Page 1 · Building overview</figcaption></figure>
+    </div>
+    <div class="cols3">
+      <div class="card rv"><h3>Why model it</h3><p>Energy data for an anonymised building are hard to relate to. The model shows the type and scale of building behind the kilowatt-hours.</p></div>
+      <div class="card rv"><h3>What it communicates</h3><p>Height, massing, structure, core and a typical teaching floor, beside the metadata and headline energy figures.</p></div>
+      <div class="card rv"><h3>What it is not</h3><p>Not an input to the models, not linked to sensors, not a verified as-built geometry. Assumed areas were never used as data.</p></div>
+    </div>
+    <h3 style="margin-top:56px" class="rv">From visualisation to digital twin</h3>
+    <div class="levels rv">
+      <div class="here"><b>1 · BIM visualisation</b>Model shows building context. This project.</div>
+      <div><b>2 · BIM-enabled energy management</b>Verified spaces and areas linked to meter data in a database.</div>
+      <div><b>3 · Integrated BIM + operational data</b>Automatic sensor and meter feeds located in the model.</div>
+      <div><b>4 · Digital twin</b>Two-way exchange between building and model.</div>
+    </div>
+    <p class="note">Next step with verified drawings: link floors, spaces and meters to the energy database so the model becomes the spatial index for the data.</p>
+  </div>
+</section>
+
+<!-- 08 APPLICATIONS -->
+<section id="apps" style="background:var(--bg2)">
+  <div class="wrap">
+    <p class="eyebrow"><i>08</i>Real-world applications</p>
+    <h2 class="rv">What an operator could do with a next-hour forecast</h2>
+    <p class="lead rv">Electricity forecasting was implemented and evaluated on historical data. The other uses are proposed from the results; none was deployed and no savings were measured.</p>
+    <div class="apps">
+      <div class="app rv"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2"><path d="M3 17l5-6 4 3 6-8 3 3"/></svg></div><span class="tag ok">Implemented · historical</span><h3>Electricity demand forecasting</h3><p>One-hour-ahead forecasts benchmarked against persistence; Random Forest cut MAE by 43.8%.</p></div>
+      <div class="app rv"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><span class="tag fut">Proposed</span><h3>Start-up and shut-down monitoring</h3><p>Most of the gain sits in 13 large-change hours. Consumption that departs from the forecast could flag plant left running.</p></div>
+      <div class="app rv"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg></div><span class="tag fut">Proposed</span><h3>Flexible electric hot water</h3><p>Heat stored water at low-demand, low-carbon hours and avoid the predicted start-up, within storage limits and ≥ 60 °C storage.</p></div>
+      <div class="app rv"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2"><path d="M4 20h16M7 16V9M12 16V5M17 16v-4"/></svg></div><span class="tag fut">Proposed</span><h3>Carbon-aware energy decisions</h3><p>Emissions = kWh × gCO₂/kWh. Combine the demand forecast with NESO carbon-intensity forecasts to time flexible loads.</p></div>
+    </div>
+    <div class="eq rv" aria-label="Conceptual workflow">
+      <div>Energy demand prediction<small>this research</small></div><b>+</b>
+      <div>Grid carbon-intensity forecast<small>NESO / local grid</small></div><b>+</b>
+      <div>Controllable building loads<small>storage, BMS</small></div><b>→</b>
+      <div class="res">Potentially better scheduling<small>conceptual, not tested</small></div>
+    </div>
+    <div class="twocol">
+      <figure class="shot rv" data-full="assets/gb-carbon-intensity.webp"><img src="assets/gb-carbon-intensity.webp" width="1800" height="770" loading="lazy" alt="Hourly variation in Great Britain grid carbon intensity in winter and summer 2025"><figcaption><b>NESO data</b>GB carbon intensity by hour, winter vs summer 2025</figcaption></figure>
+      <figure class="shot rv" data-full="assets/hot-water-windows.webp"><img src="assets/hot-water-windows.webp" width="1800" height="767" loading="lazy" alt="Illustrative hot-water heating windows overnight and at midday"><figcaption><b>Conceptual</b>Hot-water windows at night and midday</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 09 TOOLS -->
+<section id="tools">
+  <div class="wrap">
+    <p class="eyebrow"><i>09</i>My technical contribution</p>
+    <h2 class="rv">What I did, with which tool</h2>
+    <div class="matrix">
+      <div class="tool rv"><div class="tl"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><ellipse cx="20" cy="10" rx="13" ry="5" fill="none" stroke="#22d3ee" stroke-width="2"/><path d="M7 10v20c0 3 6 5 13 5s13-2 13-5V10M7 20c0 3 6 5 13 5s13-2 13-5" fill="none" stroke="#22d3ee" stroke-width="2"/></svg><div><small>Data engineering</small><h3>MySQL Workbench · SQL</h3></div></div><p>Built building_energy_db, joined four sources on timestamp and validated counts.</p><ul><li>Staging tables and joins</li><li>Import errors resolved</li><li>1,219 × 16 analytical table</li></ul></div>
+      <div class="tool rv"><div class="tl"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><path d="M8 14l7 6-7 6M18 28h14" fill="none" stroke="#3b82f6" stroke-width="2.4" stroke-linecap="round"/></svg><div><small>Programming and analytics</small><h3>Python · Google Colab</h3></div></div><p>Validated the data, audited intervals, built exact one-hour targets and features, and ran the experiments.</p><ul><li>pandas validation and gap audit</li><li>Chronological 80/20 split</li><li>Single reproducible script</li></ul></div>
+      <div class="tool rv"><div class="tl"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><rect x="8" y="22" width="5" height="10" fill="#fbbf24"/><rect x="16" y="14" width="5" height="18" fill="#f59e0b"/><rect x="24" y="8" width="5" height="24" fill="#d97706"/></svg><div><small>Business intelligence</small><h3>Microsoft Power BI</h3></div></div><p>Four-page dashboard with measures that recompute MAE, RMSE and R² from the prediction file.</p><ul><li>Overview · History · Predictions · Performance</li><li>Target and model slicers</li><li>Data-quality notes on page</li></ul></div>
+      <div class="tool rv"><div class="tl"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><path d="M10 34V10l10-5 10 5v24M10 18h20M10 26h20M20 5v29" fill="none" stroke="#34d399" stroke-width="2"/></svg><div><small>BIM and modelling</small><h3>Autodesk Revit 2027</h3></div></div><p>Representative 21-storey model: piles, grid, frame, slabs, core, envelope and typical floor, with plans, elevations and 3D views.</p><ul><li>Structural and architectural</li><li>Assumptions documented</li><li>Image used on dashboard page 1</li></ul></div>
+    </div>
+    <div class="sec2 rv"><b>Machine learning</b><span>Random Forest Regressor</span><span>Extra Trees Regressor</span><span>Histogram Gradient Boosting</span><span>Persistence baseline</span><span>Time-series CV</span><span>Permutation importance</span></div>
+    <div class="sec2 rv"><b>Libraries</b><span>pandas</span><span>scikit-learn</span><span>matplotlib</span><span>NumPy</span></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:var(--txt);font:600 16px var(--hd)">Sharj Tirumalasetti</b><br>MSc Construction Management with BIM · Coventry University<br>Data: Building Data Genome Project 2 (CC BY 4.0) · Grid data: NESO Carbon Intensity API</div>
+    <div><a href="https://sharj0101-ops.github.io/Common/">Main portfolio</a><br><a href="https://sharj0101-ops.github.io/Structural-Architectural-/">Structural &amp; Architectural portfolio</a><br><a href="https://sharj0101-ops.github.io/MEP/">MEP BIM portfolio</a><br><a href="https://www.linkedin.com/in/sharj-tirumalasetti" rel="noopener">LinkedIn</a></div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged image"><button type="button" id="lbclose">Close ✕</button><img id="lbimg" alt=""><p id="lbcap"></p></div>
+
+<script src="assets/research-data.js" defer></script>
+<script defer>
+document.addEventListener('DOMContentLoaded',()=>{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const D=window.RESEARCH_DATA||{};
+// verified metrics (dissertation Table 8.1)
+const MET={electricity:[['Persistence',39.25,89.02,0.919,null],['Random Forest',22.04,42.51,0.981,-43.8],['Extra Trees',24.30,48.74,0.976,-38.1],['Histogram Gradient Boosting',27.73,50.95,0.973,-29.4]],
+chilledwater:[['Persistence',13.34,21.38,0.879,null],['Random Forest',17.52,24.67,0.839,31.3],['Extra Trees',26.90,33.79,0.698,101.6],['Histogram Gradient Boosting',23.22,29.58,0.768,74.1]]};
+const BEST={electricity:'Random Forest',chilledwater:'Persistence'};
+// progress + active nav
+const prog=$('#prog'),links=$$('.tnav a');
+addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const secObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+$$('main section[id]').forEach(s=>secObs.observe(s));
+// reveal
+const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(el=>rv.observe(el));
+// counters
+const cObs=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cObs.unobserve(e.target);const el=e.target,to=+el.dataset.count,dec=+(el.dataset.dec||0),pre=el.dataset.pre||'',suf=el.dataset.suf||'';
+const fmt=v=>pre+v.toLocaleString('en-GB',{minimumFractionDigits:dec,maximumFractionDigits:dec})+suf;if(RM){el.textContent=fmt(to);return}const t0=performance.now();
+const step=t=>{const p=Math.min(1,(t-t0)/1400),k=1-Math.pow(1-p,3);el.textContent=fmt(to*k);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.5});
+$$('[data-count]').forEach(el=>cObs.observe(el));
+// particles
+(()=>{const c=$('#particles');if(!c||RM)return;const x=c.getContext('2d');let w,h,P=[];const rs=()=>{w=c.width=c.offsetWidth;h=c.height=c.offsetHeight;P=Array.from({length:Math.min(70,Math.floor(w/18))},()=>({x:Math.random()*w,y:Math.random()*h,v:.2+Math.random()*.6,r:Math.random()*1.6+.4}))};rs();addEventListener('resize',rs);
+let run=true;new IntersectionObserver(e=>run=e[0].isIntersecting).observe(c);
+(function f(){if(run){x.clearRect(0,0,w,h);P.forEach(p=>{p.y-=p.v;if(p.y<0){p.y=h;p.x=Math.random()*w}x.fillStyle='rgba(34,211,238,'+(0.15+p.r/4)+')';x.fillRect(p.x,p.y,p.r,p.r*3)})}requestAnimationFrame(f)})()})();
+// building story
+const imgs=$$('#stage img'),cap=$('#stagecap'),steps=$$('.step'),parts=$$('#partlist li'),lvl=$('#lvl');
+for(let i=0;i<21;i++){const b=document.createElement('i');lvl.appendChild(b)}
+const show=i=>{imgs.forEach((im,k)=>im.classList.toggle('on',k==i));cap.textContent=imgs[i].dataset.cap;steps.forEach((s,k)=>s.classList.toggle('on',+s.dataset.img==i));parts.forEach(p=>p.classList.toggle('hi',+p.dataset.s==i));
+const n=+steps[i].dataset.lv;[...lvl.children].forEach((b,k)=>b.classList.toggle('on',n===21||(n>0&&k===n)))};
+const sObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)show(+e.target.dataset.img)}),{rootMargin:'-45% 0px -45% 0px'});
+steps.forEach(s=>{sObs.observe(s);s.addEventListener('click',()=>show(+s.dataset.img))});show(0);
+$('#stagezoom').addEventListener('click',()=>{const im=imgs.find(i=>i.classList.contains('on'));openLB(im.src,im.dataset.cap)});
+// workflow
+const NODES=[
+['BDG2','Historical data','Building Data Genome Project 2','Source of hourly electricity and chilled-water meter data, building metadata and site weather for 2016–2017.','Four source files for the educational building: metadata, two cleaned meter files and weather.','assets/bdg2-sources.webp'],
+['MySQL','Workbench','MySQL Workbench','Created building_energy_db and staging tables for each source.','A relational database holding every source in its own table.','assets/mysql-workbench.webp'],
+['SQL','Integration','SQL timestamp joins','Joined electricity, chilled water, weather and metadata on timestamp; fixed import errors.','rene_energy_final: 1,219 rows × 16 columns, exported as CSV.','assets/mysql-workbench.webp'],
+['Python','Google Colab','Python in Google Colab','Inspected types, nulls, duplicates, ranges and intervals between records.','Confirmed no duplicate or missing cells; found 123 gaps including one of 406 days.','assets/colab-inspection.webp'],
+['Validate','Gaps and source','Data validation','Cross-checked meters and weather against the published BDG2 files.','Meter values identical at all 1,219 timestamps; weather misaligned, so excluded.','assets/temporal-coverage.webp'],
+['Features','Exact pairs','Feature engineering','Built exact one-hour targets and lags by timestamp, not by row shift.','1,095 valid pairs with current reading, lags, calendar and the other meter.','assets/colab-inspection.webp'],
+['ML','scikit-learn','Machine learning','Trained Random Forest, Extra Trees and HGB with time-series CV; compared with persistence.','Electricity: −43.8% MAE with Random Forest. Chilled water: persistence best.','assets/feature-importance.webp'],
+['Power BI','Dashboard','Microsoft Power BI','Turned verified outputs into a four-page dashboard for non-specialists.','Overview, historical monitoring, prediction results, model performance and data quality.','assets/powerbi-p3-prediction.webp']];
+const nodes=$('#nodes'),panel=$('#panel');
+NODES.forEach((n,i)=>{const b=document.createElement('button');b.className='node';b.type='button';b.setAttribute('aria-pressed',i==1);b.innerHTML=`<i>0${i+1}</i><b>${n[0]}</b><small>${n[1]}</small>`;b.onclick=()=>sel(i);nodes.appendChild(b)});
+function sel(i){$$('.node').forEach((b,k)=>b.setAttribute('aria-pressed',k==i));const n=NODES[i];
+panel.innerHTML=`<dl><div><dt>Tool</dt><dd><h3>${n[2]}</h3></dd></div><div><dt>What I used it for</dt><dd>${n[3]}</dd></div><div><dt>What I produced</dt><dd>${n[4]}</dd></div></dl><figure class="shot" data-full="${n[5]}"><img src="${n[5]}" alt="${n[2]} evidence from the project" loading="lazy"><figcaption><b>0${i+1}</b>${n[2]}</figcaption></figure>`;bindShots()}
+sel(1);
+// historical chart
+function lineChart(svg,series,opts){const W=opts.w||640,H=opts.h||260,pl=46,pr=10,pt=14,pb=26;svg.innerHTML='';const ns='http://www.w3.org/2000/svg';
+const all=series.flatMap(s=>s.y.filter(v=>v!=null));const mx=opts.max||Math.max(...all)*1.05,mn=0;const n=series[0].y.length;
+const X=i=>pl+(W-pl-pr)*i/(n-1),Y=v=>pt+(H-pt-pb)*(1-(v-mn)/(mx-mn));
+for(let k=0;k<=4;k++){const v=mn+(mx-mn)*k/4,y=Y(v);const l=document.createElementNS(ns,'line');l.setAttribute('x1',pl);l.setAttribute('x2',W-pr);l.setAttribute('y1',y);l.setAttribute('y2',y);l.setAttribute('class','axis');svg.appendChild(l);
+const t=document.createElementNS(ns,'text');t.setAttribute('x',pl-6);t.setAttribute('y',y+3);t.setAttribute('text-anchor','end');t.setAttribute('class','axt');t.textContent=Math.round(v);svg.appendChild(t)}
+(opts.ticks||[]).forEach(([i,lab])=>{const t=document.createElementNS(ns,'text');t.setAttribute('x',X(i));t.setAttribute('y',H-8);t.setAttribute('text-anchor','middle');t.setAttribute('class','axt');t.textContent=lab;svg.appendChild(t)});
+series.forEach(s=>{let d='';s.y.forEach((v,i)=>{if(v==null)return;const brk=i==0||s.y[i-1]==null||(opts.breaks&&opts.breaks[i]);d+=(brk?'M':'L')+X(i).toFixed(1)+' '+Y(v).toFixed(1)});
+const p=document.createElementNS(ns,'path');p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke',s.c);p.setAttribute('stroke-width',s.w||1.4);p.setAttribute('stroke-linejoin','round');
+if(!RM){const L=4000;p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.style.transition='stroke-dashoffset 1.6s ease';requestAnimationFrame(()=>requestAnimationFrame(()=>p.style.strokeDashoffset=0))}svg.appendChild(p)})}
+const hrs=t=>new Date(t.replace(' ','T')+':00Z').getTime()/3.6e6;
+function breaksOf(ts){return ts.map((t,i)=>i>0&&hrs(t)-hrs(ts[i-1])>1)}
+function hist(k){if(!D.historical)return;const ts=D.historical.t,b=breaksOf(ts);const y=D.historical[k];
+// compress gap visually: index-based x axis
+const ticks=[];let last='';ts.forEach((t,i)=>{const m=t.slice(0,7);if(m!==last){ticks.push([i,new Date(t.replace(' ','T')).toLocaleString('en-GB',{month:'short',year:'2-digit'})]);last=m}});
+lineChart($('#histsvg'),[{y,c:k=='e'?'#3b82f6':'#22d3ee'}],{breaks:b,ticks})}
+$$('[data-h]').forEach(btn=>btn.onclick=()=>{$$('[data-h]').forEach(x=>x.setAttribute('aria-pressed',x===btn));hist(btn.dataset.h)});
+const hObs=new IntersectionObserver(e=>{if(e[0].isIntersecting){hist('e');hObs.disconnect()}});hObs.observe($('#histsvg'));
+const fObs=new IntersectionObserver(e=>{if(e[0].isIntersecting){$$('#funnel i').forEach(i=>i.style.width=i.dataset.w+'%');fObs.disconnect()}});fObs.observe($('#funnel'));
+// ML
+let S='electricity',Mk='rf';const MN={persistence:'Persistence',rf:'Random Forest',et:'Extra Trees',hgb:'Histogram Gradient Boosting'};
+function bars(el,idx){const rows=MET[S];const mx=Math.max(...rows.map(r=>r[idx]));el.innerHTML=rows.map(r=>`<div class="brow ${r[0]===BEST[S]?'best':''}"><span>${r[0].replace('Histogram Gradient Boosting','Hist. Gradient Boosting')}</span><span class="tr"><i data-w="${r[idx]/mx*100}"></i></span><em>${r[idx].toFixed(2)}</em></div>`).join('');
+requestAnimationFrame(()=>requestAnimationFrame(()=>el.querySelectorAll('i').forEach(i=>i.style.width=i.dataset.w+'%')))}
+function rings(){$('#rings').innerHTML=MET[S].map(r=>{const c=2*Math.PI*30,v=r[3];return `<div class="ring ${r[0]===BEST[S]?'best':''}"><svg viewBox="0 0 74 74" role="img" aria-label="${r[0]} R squared ${v}"><circle cx="37" cy="37" r="30" fill="none" stroke="rgba(148,170,210,.15)" stroke-width="6"/><circle cx="37" cy="37" r="30" fill="none" stroke="${r[0]===BEST[S]?'#34d399':'#3b82f6'}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${c*v} ${c}" transform="rotate(-90 37 37)"/><text x="37" y="42" text-anchor="middle">${v.toFixed(3)}</text></svg>${r[0].replace('Histogram Gradient Boosting','HGB')}</div>`}).join('');
+$('#mtable').innerHTML='<tr><th>Model</th><th>MAE</th><th>RMSE</th><th>vs persistence</th></tr>'+MET[S].map(r=>`<tr class="${r[0]===BEST[S]?'best':''}"><td>${r[0].replace('Histogram Gradient Boosting','HGB')}</td><td>${r[1].toFixed(2)}</td><td>${r[2].toFixed(2)}</td><td>${r[4]==null?'–':(r[4]>0?'+':'−')+Math.abs(r[4]).toFixed(1)+'%'}</td></tr>`).join('')}
+function avp(){const d=D[S];if(!d)return;const ts=d.t,b=breaksOf(ts);const ticks=[];let last='';ts.forEach((t,i)=>{const day=t.slice(0,10);if(day!==last&&i%1==0){if(+t.slice(8,10)%2==0)ticks.push([i,t.slice(8,10)+' Apr']);last=day}});
+lineChart($('#avp'),[{y:d.actual,c:'#e8eef7',w:1.6},{y:d[Mk],c:'#22d3ee',w:1.6}],{w:1000,h:300,breaks:b,ticks});
+$('#avptitle').textContent='Actual vs predicted, '+(S==='electricity'?'electricity':'chilled water');$('#avpmodel').textContent=MN[Mk]}
+function ml(){bars($('#maebars'),1);bars($('#rmsebars'),2);rings();avp()}
+$$('[data-s]').forEach(btn=>btn.onclick=()=>{$$('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x===btn));S=btn.dataset.s;ml()});
+$$('[data-m]').forEach(btn=>btn.onclick=()=>{$$('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===btn));Mk=btn.dataset.m;avp()});
+const mObs=new IntersectionObserver(e=>{if(e[0].isIntersecting){ml();mObs.disconnect()}},{threshold:.1});mObs.observe($('#ml'));
+// dashboard
+const DP=[['Page 01','Building overview','powerbi-p1-overview','Who and what the data describe: building metadata, headline energy figures and the representative Revit image.',['BDG2 metadata: 21 floors, ≈38,000 m², built 1970','Revit 2027 image for building context','Headline averages, not sums']],
+['Page 02','Historical energy monitoring','powerbi-p2-historical','Electricity and chilled-water consumption over the two observed periods.',['Daily start-up and shut-down visible','Note explains the 406-day gap as a straight segment','Average values over an incomplete record']],
+['Page 03','Energy prediction results','powerbi-p3-prediction','Actual against predicted values with slicers for target and model, plus MAE, RMSE and R² cards.',['Choose electricity or chilled water','Choose any of the four approaches','Metrics recomputed from the prediction file']],
+['Page 04','Model performance and data quality','powerbi-p4-performance','Model comparison, residuals and data coverage in one view.',['Error compared against persistence','Residual patterns by model','Coverage and gaps in the record']]];
+const dt=$('#dtabs');DP.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',i==0);b.innerHTML=`<i>${p[0]}</i>${p[1]}`;b.onclick=()=>dpage(i);dt.appendChild(b)});
+function dpage(i){const p=DP[i];$$('#dtabs button').forEach((b,k)=>b.setAttribute('aria-selected',k==i));const im=$('#dimg');im.style.opacity=0;setTimeout(()=>{im.src='assets/'+p[2]+'.webp';im.alt='Power BI '+p[1]+' page';im.style.opacity=1},RM?0:200);
+$('#dscreen').dataset.full='assets/'+p[2]+'.webp';$('#dscreen').dataset.cap='Power BI · '+p[1];
+$('#dinfo').innerHTML=`<span class="tag">${p[0]}</span><h3 style="margin-top:10px">${p[1]}</h3><p>${p[3]}</p><ul>${p[4].map(x=>`<li>${x}</li>`).join('')}</ul>`}
+dpage(0);
+// lightbox
+const lb=$('#lb'),lbimg=$('#lbimg'),lbcap=$('#lbcap');let lastFocus;
+function openLB(src,c){lastFocus=document.activeElement;lbimg.src=src;lbimg.alt=c||'';lbcap.textContent=c||'';lb.classList.add('on');$('#lbclose').focus()}
+function closeLB(){lb.classList.remove('on');lastFocus&&lastFocus.focus()}
+lb.onclick=e=>{if(e.target!==lbimg)closeLB()};addEventListener('keydown',e=>{if(e.key==='Escape')closeLB()});
+function bindShots(){$$('figure.shot,.screen').forEach(f=>{if(f.dataset.b)return;f.dataset.b=1;f.tabIndex=0;f.setAttribute('role','button');f.setAttribute('aria-label','Enlarge image');
+const go=()=>openLB(f.dataset.full||f.querySelector('img').src,f.dataset.cap||(f.querySelector('figcaption')||{}).textContent);f.onclick=go;f.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}})}
+bindShots();
+});
+</script>
+<div class="pf-dock-sp" aria-hidden="true"></div><nav class="pf-dock" aria-label="Portfolio switcher"><span>Portfolios</span><a href="https://sharj0101-ops.github.io/Common/" style="--pc:#a78bfa" title="Main portfolio"><i aria-hidden="true"></i><span class="l">Main</span><span class="s">Main</span></a><a href="https://sharj0101-ops.github.io/Common/research/" aria-current="page" style="--pc:#22d3ee" title="MSc Research portfolio"><i aria-hidden="true"></i><span class="l">MSc Research</span><span class="s">Research</span></a><a href="https://sharj0101-ops.github.io/Structural-Architectural-/" style="--pc:#e0a100" title="Structural & Architectural portfolio"><i aria-hidden="true"></i><span class="l">Structural &amp; Architectural</span><span class="s">Structural</span></a><a href="https://sharj0101-ops.github.io/MEP/" style="--pc:#2f9aa3" title="MEP BIM portfolio"><i aria-hidden="true"></i><span class="l">MEP BIM</span><span class="s">MEP</span></a></nav><script type="speculationrules">{"prerender":[{"urls":["https://sharj0101-ops.github.io/Common/", "https://sharj0101-ops.github.io/Structural-Architectural-/", "https://sharj0101-ops.github.io/MEP/"],"eagerness":"moderate"}]}</script></body>
+</html>
