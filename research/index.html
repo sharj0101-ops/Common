@@ -209,7 +209,7 @@ table.mt tr.best td{color:var(--green);font-weight:600}
 .dtabs button[aria-selected=true]{color:#fff;border-color:var(--cyan);background:linear-gradient(180deg,rgba(34,211,238,.12),transparent)}
 .dash{display:grid;grid-template-columns:1fr 300px;gap:22px;margin-top:16px}
 .screen{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line2);background:#0d1525;cursor:zoom-in;box-shadow:0 30px 70px rgba(0,0,0,.45)}
-.screen img{width:100%;transition:opacity .45s}
+.screen img{width:100%;height:auto;display:block;transition:opacity .45s}
 .screen .chrome{display:flex;gap:6px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);font:500 11px var(--mono);color:var(--dim)}
 .screen .chrome i{width:9px;height:9px;border-radius:50%;background:#2a3446}
 .dinfo h3{font-size:22px}
@@ -516,7 +516,7 @@ m = m.<span class="f">dropna</span>(subset=[<span class="s">'target'</span>])  <
     <p class="lead rv">Built from the verified outputs. Its measures recompute the metrics from the prediction file, which caught and corrected a card that summed instead of averaging. It is a historical analytical dashboard, not a live BMS feed.</p>
     <div class="dtabs" role="tablist" aria-label="Dashboard pages" id="dtabs"></div>
     <div class="dash">
-      <div class="screen" id="dscreen" role="tabpanel"><div class="chrome"><i></i><i></i><i></i><span id="dfile">Educational_Establishment_Energy_Dashboard.pbix</span></div><img id="dimg" src="assets/powerbi-p1-overview.webp" width="1800" height="1012" alt="" loading="lazy"></div>
+      <div class="screen" id="dscreen" role="tabpanel"><div class="chrome"><i></i><i></i><i></i><span id="dfile">Moose_Rene_Energy_Dashboard_FINAL.pbix</span></div><img id="dimg" src="assets/powerbi-p1-overview.webp" width="2400" height="1350" alt="" loading="lazy"></div>
       <div class="dinfo" id="dinfo"></div>
     </div>
   </div>
@@ -531,7 +531,7 @@ m = m.<span class="f">dropna</span>(subset=[<span class="s">'target'</span>])  <
     <div class="link3 rv">
       <figure class="shot" data-full="assets/revit-interface-3d.webp"><img src="assets/revit-interface-3d.webp" width="1800" height="943" loading="lazy" alt="Revit 2027 interface with the 3D model"><figcaption><b>Revit 2027</b>Representative model</figcaption></figure>
       <div class="mid" aria-hidden="true"><svg viewBox="0 0 120 120" preserveAspectRatio="none"><path d="M0 60 H120" stroke="#22d3ee" stroke-width="2" stroke-dasharray="6 8" fill="none" vector-effect="non-scaling-stroke"><animate attributeName="stroke-dashoffset" from="0" to="-56" dur="2s" repeatCount="indefinite"/></path></svg><span>image only</span></div>
-      <figure class="shot" data-full="assets/powerbi-p1-overview.webp"><img src="assets/powerbi-p1-overview.webp" width="1800" height="1012" loading="lazy" alt="Power BI building overview page showing the Revit image"><figcaption><b>Power BI</b>Page 1 · Building overview</figcaption></figure>
+      <figure class="shot" data-full="assets/powerbi-p1-overview.webp"><img src="assets/powerbi-p1-overview.webp" width="2400" height="1350" loading="lazy" alt="Power BI building overview page showing the Revit image"><figcaption><b>Power BI</b>Page 1 · Building overview</figcaption></figure>
     </div>
     <div class="cols3">
       <div class="card rv"><h3>Why model it</h3><p>Energy data for an anonymised building are hard to relate to. The model shows the type and scale of building behind the kilowatt-hours.</p></div>
