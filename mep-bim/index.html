@@ -150,6 +150,15 @@ h2{font:800 clamp(30px,3.8vw,46px)/1.08 var(--fh);letter-spacing:-.02em;max-widt
 .oc div{padding:24px;border-radius:14px;border:1px solid var(--line);background:#fafbfc}
 .oc b{font:800 18px var(--fh);display:block;margin-bottom:8px;color:var(--teal)}
 .oc p{color:var(--ink2);font-size:14.5px}
+.chart{padding:20px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:12px;background:#eef2f5}
+.seg button{all:unset;cursor:pointer;font:600 13px var(--fb);color:var(--ink2);padding:8px 14px;border-radius:9px}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.seg button:focus-visible{outline:2px solid var(--teal)}
+#cw{width:100%;height:auto;margin-top:14px}
+#cw .ax{stroke:#e1e6eb}#cw text{fill:#6b7a88;font:500 10px var(--fm)}
+.leg{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:6px}
+.leg i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
 /* toolkit */
 .tk{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
 .tk div{padding:22px;border-radius:16px;background:#fff;border:1px solid var(--line);position:relative;overflow:hidden;transition:transform .3s,border-color .3s}
@@ -221,7 +230,7 @@ footer a:hover{text-decoration:underline}
   <div class="wrap">
     <a class="brand" href="#top"><b>ST</b><span>Sharj Tirumalasetti<small>MEP BIM Technician · Revit MEP</small></span></a>
     <nav class="nl" aria-label="Sections">
-      <a href="#profile">Profile</a><a href="#project">Project</a><a href="#toolkit">Revit MEP</a><a href="#live">Live work</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+      <a href="#profile">Profile</a><a href="#project">HVAC project</a><a href="#research">MSc research</a><a href="#toolkit">Revit MEP</a><a href="#live">Live work</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
     </nav>
     <a class="cvb" href="assets/Sharj_Tirumalasetti_MEP_CV.pdf" download>CV ↓</a>
   </div>
@@ -374,6 +383,45 @@ footer a:hover{text-decoration:underline}
   </div>
 </section>
 
+<section class="proj" id="research" style="border-top:0">
+  <div class="wrap">
+    <div class="phd rv"><span class="num">02</span><div><p>Project 02 · MSc dissertation · Coventry University</p><h2>Prediction of Electricity Load and Cooling Demand Using BIM Visualisations</h2><p class="ps">A case study of an educational establishment · MySQL · Python · scikit-learn · Power BI · Revit 2027</p></div></div>
+    <div class="ov">
+      <p class="rv">Can machine learning predict a building's next hour of electricity and chilled-water demand better than simply repeating the current reading? I integrated hourly meter data for a 21-storey educational building in MySQL, validated it in Python, and compared Random Forest, Extra Trees and Histogram Gradient Boosting against a persistence baseline. Chilled-water consumption is the cooling load an HVAC plant has to meet, which is why this study matters for MEP: it shows what operational data can and cannot tell you about a building's services.</p>
+      <dl class="kv rv"><div><dt>Data</dt><dd>BDG2 open meter data</dd></div><div><dt>Meters</dt><dd>Electricity · chilled water</dd></div><div><dt>Records</dt><dd>1,219 hourly · 1,095 valid pairs</dd></div><div><dt>Test set</dt><dd>219 observations, Apr 2017</dd></div><div><dt>Tools</dt><dd>MySQL · Python · Power BI</dd></div><div><dt>Revit</dt><dd>Representative 21-storey model</dd></div></dl>
+    </div>
+    <div class="mx rv"><div><b>−43.8%</b><span>electricity forecast error with Random Forest vs persistence</span></div><div><b>13.34</b><span>kWh MAE: persistence stayed best for chilled water</span></div><div><b>123</b><span>gaps in the time series found and handled</span></div><div><b>4</b><span>Power BI dashboard pages for a facilities team</span></div></div>
+
+    <div class="ch" style="padding-top:34px">
+      <div class="chh rv"><span class="n">CHW</span><div><h3>Chilled water: the cooling load, hour by hour</h3><p>Actual chilled-water consumption against each model's next-hour prediction on the 219 test observations. Switch models to see why the simple baseline won: the models were trained mostly on winter data and tested in spring, without weather inputs.</p></div></div>
+      <div class="chart card rv">
+        <div class="seg" role="group" aria-label="Choose model"><button data-m="persistence" aria-pressed="true">Persistence</button><button data-m="rf" aria-pressed="false">Random Forest</button><button data-m="et" aria-pressed="false">Extra Trees</button><button data-m="hgb" aria-pressed="false">Gradient Boosting</button></div>
+        <svg id="cw" viewBox="0 0 1000 300" role="img" aria-label="Chilled-water actual versus predicted consumption"></svg>
+        <div class="leg"><span><i style="background:#0a1622"></i>Actual</span><span><i style="background:#1fa5a0"></i><b id="cwm">Persistence</b> prediction</span><span id="cwx"></span></div>
+      </div>
+    </div>
+
+    <div class="ch" style="padding-top:34px">
+      <div class="chh rv"><span class="n">WF</span><div><h3>From meter data to a dashboard</h3><p>Four source files joined on timestamp in MySQL, checked for gaps in Python, then exact one-hour pairs built so no prediction crosses a missing hour.</p><div class="tools"><span>MySQL Workbench</span><span>Python · Google Colab</span><span>pandas · scikit-learn</span><span>Power BI</span><span>Revit 2027</span></div></div></div>
+      <div class="g g2">
+        <figure class="f"><button aria-label="Enlarge: research workflow"><img src="assets/img/research-research-workflow.webp" alt="Research workflow from BDG2 data to Power BI" loading="lazy"></button><figcaption><code>R-01</code><b>Research workflow</b></figcaption></figure>
+        <figure class="f"><button aria-label="Enlarge: weekday profiles"><img src="assets/img/research-weekday-profiles.webp" alt="Weekday electricity and chilled-water profiles" loading="lazy"></button><figcaption><code>R-02</code><b>Daily start-up and shut-down pattern</b></figcaption></figure>
+      </div>
+      <div class="g g3">
+        <figure class="f ui"><button aria-label="Enlarge: MySQL Workbench"><img src="assets/img/research-mysql-workbench.webp" alt="MySQL Workbench with the building energy database" loading="lazy"></button><figcaption><code>R-03</code><b>MySQL: data integration</b></figcaption></figure>
+        <figure class="f ui"><button aria-label="Enlarge: Colab inspection"><img src="assets/img/research-colab-inspection.webp" alt="Google Colab data inspection" loading="lazy"></button><figcaption><code>R-04</code><b>Python: validation</b></figcaption></figure>
+        <figure class="f"><button aria-label="Enlarge: Revit tower"><img src="assets/img/research-revit-3d-tower.webp" alt="Representative Revit 2027 model of the 21-storey building" loading="lazy"></button><figcaption><code>R-05</code><b>Revit 2027: building context</b></figcaption></figure>
+      </div>
+      <div class="g g3">
+        <figure class="f"><button aria-label="Enlarge: Power BI overview"><img src="assets/img/research-powerbi-p1-overview.webp" alt="Power BI building overview page" loading="lazy"></button><figcaption><code>PB-01</code><b>Power BI: building overview</b></figcaption></figure>
+        <figure class="f"><button aria-label="Enlarge: Power BI prediction results"><img src="assets/img/research-powerbi-p3-prediction.webp" alt="Power BI prediction results page" loading="lazy"></button><figcaption><code>PB-03</code><b>Power BI: prediction results</b></figcaption></figure>
+        <figure class="f"><button aria-label="Enlarge: Power BI model performance"><img src="assets/img/research-powerbi-p4-performance.webp" alt="Power BI model performance page" loading="lazy"></button><figcaption><code>PB-04</code><b>Power BI: model performance</b></figcaption></figure>
+      </div>
+      <p class="callout rv"><span class="ic">MEP</span><span><b>What it means for building services.</b> A next-hour forecast can flag plant running outside expected hours, and could help schedule flexible loads such as hot-water heating. These uses are proposed, not tested: the study is historical, the Revit model is visual context only and was not an input to the models. <a href="https://sharj0101-ops.github.io/Common/research/" style="color:var(--teal2)">Open the full interactive case study →</a></span></p>
+    </div>
+  </div>
+</section>
+
 <section id="toolkit">
   <div class="wrap">
     <p class="eyb"><i>02</i>Revit MEP toolkit</p>
@@ -391,7 +439,7 @@ footer a:hover{text-decoration:underline}
     <div class="lw">
       <a class="rv" href="https://sharj0101-ops.github.io/Common/#co"><span class="im"><img src="assets/img/live-coordination.webp" alt="Navisworks Clash Detective review on the data centre" loading="lazy"></span><span class="tx"><small>BIMWISE UK · live data centre</small><b>MEP clash coordination</b><p>Federated models, clash detection in Navisworks, ACC and Solibri, BCF issues tracked to close-out in Revizto.</p><span class="go">See the workflow <em>→</em></span></span></a>
       <a class="rv" href="#experience"><span class="im ph"><span>Revit · SketchUp<br>US commercial projects</span></span><span class="tx"><small>Newmark · US commercial clients</small><b>HVAC ductwork in live projects</b><p>Modelled HVAC ductwork and coordinated services inside the architectural model, with revisions managed through QA checks.</p><span class="go">See experience <em>→</em></span></span></a>
-      <a class="rv" href="https://sharj0101-ops.github.io/Common/research/"><span class="im"><img src="assets/img/live-research.webp" alt="Power BI prediction results page" loading="lazy"></span><span class="tx"><small>MSc research · Coventry University</small><b>Predicting chilled-water demand</b><p>Hourly electricity and chilled-water data for a 21-storey building, tested with machine learning against a persistence baseline.</p><span class="go">Open the research <em>→</em></span></span></a>
+      <a class="rv" href="#research"><span class="im"><img src="assets/img/live-research.webp" alt="Power BI prediction results page" loading="lazy"></span><span class="tx"><small>MSc research · Coventry University</small><b>Predicting chilled-water demand</b><p>Hourly electricity and chilled-water data for a 21-storey building, tested with machine learning against a persistence baseline.</p><span class="go">See Project 02 <em>→</em></span></span></a>
     </div>
   </div>
 </section>
@@ -437,6 +485,7 @@ footer a:hover{text-decoration:underline}
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged image"><button id="lbx">Close ✕</button><button class="nv pv" id="lbp" aria-label="Previous image">‹</button><img id="lbi" alt=""><button class="nv nx" id="lbn" aria-label="Next image">›</button><p id="lbc"></p></div>
 
+<script src="assets/research-data.js"></script>
 <script>
 (()=>{
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -480,6 +529,19 @@ $('#lbx').onclick=close;$('#lbp').onclick=()=>{idx=(idx-1+set.length)%set.length
 lb.addEventListener('click',e=>{if(e.target===lb)close()});
 addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')$('#lbn').click();if(e.key==='ArrowLeft')$('#lbp').click()});
 })();
+// chilled-water chart
+(function(){const D=window.RESEARCH_DATA;if(!D)return;const d=D.chilledwater,svg=document.getElementById('cw'),ns='http://www.w3.org/2000/svg';
+const MET={persistence:['Persistence',13.34,null],rf:['Random Forest',17.52,'+31.4%'],et:['Extra Trees',26.90,'+101.6%'],hgb:['Gradient Boosting',23.22,'+74.1%']};
+const hr=t=>new Date(t.replace(' ','T')+':00Z').getTime()/3.6e6;const br=d.t.map((t,i)=>i>0&&hr(t)-hr(d.t[i-1])>1);
+const W=1000,H=300,pl=44,pr=10,pt=12,pb=26,n=d.t.length;const mx=Math.max(...d.actual,...d.persistence,...d.rf,...d.et,...d.hgb)*1.05;
+const X=i=>pl+(W-pl-pr)*i/(n-1),Y=v=>pt+(H-pt-pb)*(1-v/mx);
+function el(t,a){const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e}
+function path(y){let s='';y.forEach((v,i)=>{s+=(i==0||br[i]?'M':'L')+X(i).toFixed(1)+' '+Y(v).toFixed(1)});return s}
+function draw(m){svg.innerHTML='';for(let k=0;k<=4;k++){const v=mx*k/4;el('line',{x1:pl,x2:W-pr,y1:Y(v),y2:Y(v),class:'ax'});el('text',{x:pl-6,y:Y(v)+3,'text-anchor':'end'}).textContent=Math.round(v)}
+let last='';d.t.forEach((t,i)=>{const day=t.slice(0,10);if(day!==last){last=day;if(+t.slice(8,10)%2==0)el('text',{x:X(i),y:H-8,'text-anchor':'middle'}).textContent=t.slice(8,10)+' Apr'}});
+el('path',{d:path(d.actual),fill:'none',stroke:'#0a1622','stroke-width':1.6});el('path',{d:path(d[m]),fill:'none',stroke:'#1fa5a0','stroke-width':1.8});
+const mm=MET[m];document.getElementById('cwm').textContent=mm[0];document.getElementById('cwx').textContent='MAE '+mm[1].toFixed(2)+' kWh'+(mm[2]?' · '+mm[2]+' vs persistence':' · best for chilled water')}
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw(b.dataset.m)});draw('persistence')})();
 </script>
 </body>
 </html>
