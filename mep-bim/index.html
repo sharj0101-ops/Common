@@ -159,6 +159,88 @@ h2{font:800 clamp(30px,3.8vw,46px)/1.08 var(--fh);letter-spacing:-.02em;max-widt
 #cw .ax{stroke:#e1e6eb}#cw text{fill:#6b7a88;font:500 10px var(--fm)}
 .leg{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:6px}
 .leg i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+/* interaction cues */
+.hint{display:inline-flex;gap:8px;align-items:center;font:600 11.5px var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin:0 0 12px;padding:6px 12px 6px 10px;border-radius:99px;background:rgba(31,165,160,.09)}
+.dark .hint{color:var(--teal2);background:rgba(127,220,211,.1)}
+.hint svg{animation:tap 1.8s ease-in-out infinite;transform-origin:50% 80%}
+@keyframes tap{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-3px) rotate(-6deg)}}
+.nudge{animation:ring 2.2s ease-out 3}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(31,165,160,.45)}70%,100%{box-shadow:0 0 0 12px rgba(31,165,160,0)}}
+.seg button:not([aria-pressed=true]):hover,.tabs button:not(.on):hover,.stp button:not([aria-selected=true]):hover,.sts button:not([aria-selected=true]):hover{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(10,22,34,.1)}
+.sb .list button{transition:border-color .2s,transform .2s,background .2s;align-items:center}
+.sb .list button:after{content:"→";margin-left:auto;color:var(--teal);opacity:0;transform:translateX(-4px);transition:.2s}
+.sb .list button:hover{border-color:var(--teal);transform:translateX(3px)}
+.sb .list button:hover:after{opacity:1;transform:none}
+.sb .list button[aria-selected=true]:after{content:"Viewing";font:600 10px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--teal2);opacity:1;transform:none}
+.sb .list button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.sbn{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-top:1px solid var(--line);background:#fff}
+.sb .view .sbn button{all:unset;display:inline-block;width:auto;cursor:pointer;font:600 13px var(--fb);color:var(--ink);padding:7px 12px;border-radius:9px;border:1px solid var(--line)}
+.sb .view .sbn button:hover{border-color:var(--teal);color:var(--teal)}
+.sbn span{font:600 12px var(--fm);color:var(--mut)}
+.sb .view{position:relative}
+.zi{position:absolute;right:12px;top:12px;font:600 11px var(--fm);background:rgba(10,22,34,.78);color:#fff;padding:6px 10px;border-radius:8px;pointer-events:none}
+/* chart tooltip */
+#cw{cursor:crosshair}
+.cwt{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font:500 12px var(--fb);padding:8px 10px;border-radius:9px;white-space:nowrap;opacity:0;transition:opacity .15s;transform:translate(-50%,-110%)}
+.cwt b{font-family:var(--fm);font-weight:600;color:var(--teal2)}
+.chart{position:relative}
+/* information management */
+.imb{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin:36px 0 16px}
+.imb .card{padding:24px}
+.imb h3{font:800 18px var(--fh);margin-bottom:14px}
+.ticks{list-style:none;display:grid;gap:10px;font-size:14.5px}
+.ticks li{padding-left:26px;position:relative}
+.ticks li:before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.chips span{font:600 11.5px var(--fm);padding:5px 9px;border-radius:7px;background:#eef2f5;color:var(--ink2)}
+.sts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:4px;border-radius:12px;background:#eef2f5}
+.sts button{all:unset;cursor:pointer;text-align:center;font:600 13px var(--fm);padding:10px 6px;border-radius:9px;color:var(--ink2);position:relative}
+.sts button[aria-selected=true]{background:var(--ink);color:#fff}
+.sts button:focus-visible,.stp button:focus-visible,.tabs button:focus-visible{outline:2px solid var(--teal)}
+.stx{margin-top:14px;font-size:14.5px;color:var(--ink2);min-height:66px}
+.stx b{display:block;font:700 15px var(--fh);color:var(--ink);margin-bottom:4px}
+.stbar{height:4px;border-radius:2px;background:#e1e6eb;margin-top:12px;overflow:hidden}
+.stbar i{display:block;height:100%;background:var(--teal);transition:width .4s}
+/* coordination steps */
+.stp{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;margin-bottom:16px}
+.stp button{all:unset;cursor:pointer;padding:18px;border-right:1px solid var(--line);font:700 16px var(--fh);transition:background .2s}
+.stp button:last-child{border-right:0}
+.stp button b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#e6f4f3;color:var(--teal);font:600 12px var(--fm);margin-right:8px}
+.stp button span{display:block;font:400 13px var(--fb);color:var(--mut);margin-top:6px}
+.stp button[aria-selected=true]{background:var(--ink);color:#fff}
+.stp button[aria-selected=true] b{background:var(--teal);color:#fff}
+.stp button[aria-selected=true] span{color:#aabdcc}
+.cog .f{display:none}.cog .f.show{display:block;animation:fi .35s ease}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.cog{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cog .f img{height:260px}
+/* automation */
+.aut{padding:22px;overflow-x:auto;margin:36px 0 16px}
+.mcp{width:100%;min-width:640px}
+.mcp .b1{fill:#e6f4f3;stroke:#1fa5a0;stroke-width:2}
+.mcp .b2{fill:#fafbfc;stroke:#b3bcc6;stroke-width:2;stroke-dasharray:6 5}
+.mcp .t1{font:700 17px var(--fh);fill:var(--ink)}
+.mcp .t2{font-size:12.5px;fill:var(--mut)}
+.mcp .t3{font:700 11.5px var(--fm);letter-spacing:.08em}
+.mcp .ok{fill:#148a85}.mcp .ex{fill:#8a96a3}
+.mcp .a1{stroke:#1fa5a0;stroke-width:3;fill:none}
+.mcp .a2{stroke:#b3bcc6;stroke-width:2.5;fill:none;stroke-dasharray:6 6;animation:dash 1.5s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-24}}
+.cmp{padding:22px}
+.tabs{display:inline-flex;gap:4px;background:#eef2f5;border-radius:12px;padding:4px;margin-bottom:10px}
+.tabs button{all:unset;cursor:pointer;padding:9px 18px;border-radius:9px;font:600 14px var(--fb);color:var(--ink2);transition:.2s}
+.tabs button.on{background:var(--ink);color:#fff}
+.rows>div{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:14px 4px;border-top:1px solid var(--line);align-items:center}
+.rows b{font:700 15px var(--fh)}
+.rows .a{display:none}.cmp.ai .rows .a{display:block;animation:fi .3s ease}.cmp.ai .rows .m{display:none}
+.rows .m{color:var(--mut)}
+.st{font:600 10.5px var(--fm);font-style:normal;padding:3px 8px;border-radius:5px;margin-left:8px;white-space:nowrap}
+.st.ok{background:#dff3f1;color:#0f766e}
+.st.ex{background:#eceef2;color:#5b6170;border:1px dashed #b3bcc6}
+.note{font-size:13px;color:var(--mut);margin-top:12px}
+@media(max-width:1060px){.imb{grid-template-columns:1fr}.stp{grid-template-columns:1fr}.stp button{border-right:0;border-bottom:1px solid var(--line)}.cog{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.cog{grid-template-columns:1fr}.rows>div{grid-template-columns:1fr;gap:4px}.sts{grid-template-columns:1fr 1fr}}
+@media(max-width:1240px){.nl a{padding:8px 8px;font-size:12.5px}}
 /* toolkit */
 .tk{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
 .tk div{padding:22px;border-radius:16px;background:#fff;border:1px solid var(--line);position:relative;overflow:hidden;transition:transform .3s,border-color .3s}
@@ -230,7 +312,7 @@ footer a:hover{text-decoration:underline}
   <div class="wrap">
     <a class="brand" href="#top"><b>ST</b><span>Sharj Tirumalasetti<small>MEP BIM Technician · Revit MEP</small></span></a>
     <nav class="nl" aria-label="Sections">
-      <a href="#profile">Profile</a><a href="#project">HVAC project</a><a href="#research">MSc research</a><a href="#toolkit">Revit MEP</a><a href="#live">Live work</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+      <a href="#profile">Profile</a><a href="#project">HVAC</a><a href="#research">Research</a><a href="#im">Info mgmt</a><a href="#coordination">Coordination</a><a href="#toolkit">Toolkit</a><a href="#live">Live work</a><a href="#automation">Automation</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
     </nav>
     <a class="cvb" href="assets/Sharj_Tirumalasetti_MEP_CV.pdf" download>CV ↓</a>
   </div>
@@ -360,7 +442,7 @@ footer a:hover{text-decoration:underline}
         <figure class="f"><button aria-label="Enlarge: section 2"><img src="assets/img/sec-2.webp" alt="Section through ducts with level datums" loading="lazy"></button><figcaption><code>SE-02</code><b>Section from Level 2 to roof</b></figcaption></figure>
         <figure class="f"><button aria-label="Enlarge: south elevation"><img src="assets/img/elev-south.webp" alt="South mechanical elevation" loading="lazy"></button><figcaption><code>EL-01</code><b>South elevation, mechanical</b></figcaption></figure>
       </div>
-      <p class="callout rv"><span class="ic">BCF</span><span><b>Coordination on a live project.</b> On a UK data centre at BIMWISE, I federated models, ran clash detection in Navisworks, ACC and Solibri, and tracked every issue as BCF to close-out. The workflow is shown in full in my <a href="https://sharj0101-ops.github.io/Common/#co" style="color:var(--teal2)">Main portfolio →</a></span></p>
+      <p class="callout rv"><span class="ic">BCF</span><span><b>Coordination on a live project.</b> On a UK data centre at BIMWISE, I federated models, ran clash detection in Navisworks, ACC and Solibri, and tracked every issue as BCF to close-out. The full workflow is in <a href="#coordination" style="color:var(--teal2)">BIM Coordination below →</a></span></p>
     </div>
 
     <div class="ch" id="c5">
@@ -370,9 +452,10 @@ footer a:hover{text-decoration:underline}
 
     <div class="ch" id="c6">
       <div class="chh rv"><span class="n">07</span><div><h3>The Drawing Set</h3><p>Six sheets from the same model: a Level 1 master plan split into two parts with matchlines, a 3D sheet and two roof plant sheets, each with a legend and title block.</p><div class="tools"><span>Sheets</span><span>Title blocks</span><span>Matchlines</span><span>Legends</span><span>Vector PDF export</span></div></div></div>
+      <p class="hint"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.6a6 6 0 0 1-4.9-2.5L4.6 15.7a1.5 1.5 0 0 1 2.3-1.9L9 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Select a sheet to preview it · click the sheet to enlarge</span></p>
       <div class="sb rv">
-        <div class="list" role="tablist" aria-label="Sheets" id="sheets"></div>
-        <div class="view" role="tabpanel"><button id="sheetbtn" aria-label="Enlarge sheet"><img id="sheetimg" src="assets/img/sheet-a103.webp" alt="" loading="lazy"></button><p id="sheetcap"></p></div>
+        <div class="list nudge" role="tablist" aria-label="Sheets" id="sheets"></div>
+        <div class="view" role="tabpanel"><span class="zi">Click to enlarge ⤢</span><button id="sheetbtn" aria-label="Enlarge sheet"><img id="sheetimg" src="assets/img/sheet-a103.webp" alt="" loading="lazy"></button><p id="sheetcap"></p><div class="sbn"><button id="shp" aria-label="Previous sheet">‹ Previous</button><span id="shc">3 / 6</span><button id="shn" aria-label="Next sheet">Next ›</button></div></div>
       </div>
     </div>
 
@@ -395,8 +478,9 @@ footer a:hover{text-decoration:underline}
     <div class="ch" style="padding-top:34px">
       <div class="chh rv"><span class="n">CHW</span><div><h3>Chilled water: the cooling load, hour by hour</h3><p>Actual chilled-water consumption against each model's next-hour prediction on the 219 test observations. Switch models to see why the simple baseline won: the models were trained mostly on winter data and tested in spring, without weather inputs.</p></div></div>
       <div class="chart card rv">
-        <div class="seg" role="group" aria-label="Choose model"><button data-m="persistence" aria-pressed="true">Persistence</button><button data-m="rf" aria-pressed="false">Random Forest</button><button data-m="et" aria-pressed="false">Extra Trees</button><button data-m="hgb" aria-pressed="false">Gradient Boosting</button></div>
-        <svg id="cw" viewBox="0 0 1000 300" role="img" aria-label="Chilled-water actual versus predicted consumption"></svg>
+        <p class="hint"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.6a6 6 0 0 1-4.9-2.5L4.6 15.7a1.5 1.5 0 0 1 2.3-1.9L9 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Click a model to compare · hover the chart for hourly values</span></p><br>
+        <div class="seg nudge" role="group" aria-label="Choose model"><button data-m="persistence" aria-pressed="true">Persistence</button><button data-m="rf" aria-pressed="false">Random Forest</button><button data-m="et" aria-pressed="false">Extra Trees</button><button data-m="hgb" aria-pressed="false">Gradient Boosting</button></div>
+        <svg id="cw" viewBox="0 0 1000 300" role="img" aria-label="Chilled-water actual versus predicted consumption"></svg><div class="cwt" id="cwt"></div>
         <div class="leg"><span><i style="background:#0a1622"></i>Actual</span><span><i style="background:#1fa5a0"></i><b id="cwm">Persistence</b> prediction</span><span id="cwx"></span></div>
       </div>
     </div>
@@ -422,9 +506,54 @@ footer a:hover{text-decoration:underline}
   </div>
 </section>
 
+<section id="im" style="background:#fff">
+  <div class="wrap">
+    <p class="eyb"><i>02</i>Information management</p>
+    <h2 class="rv">Every file with a place, a name and a status.</h2>
+    <p class="sub rv">On a live UK data centre at BIMWISE, I set up the common data environment in Autodesk Construction Cloud to BS EN ISO 19650. It is how each task team's model, MEP included, reaches coordination in a known, checked state.</p>
+    <div class="imb">
+      <div class="card rv"><h3>What I set up</h3><ul class="ticks"><li>ACC folder structure mapped to the four ISO 19650 states: WIP, Shared, Published, Archived</li><li>Naming convention validated at upload</li><li>Master Information Delivery Plan with task-team TIDPs</li><li>Shared model access through the ACC viewer, no attachments</li></ul><div class="chips"><span>ISO 19650-1/2</span><span>ACC / BIM 360</span><span>EIR</span><span>BEP</span><span>MIDP / TIDP</span><span>Uniclass 2015</span></div></div>
+      <div class="card rv"><h3>Information states</h3><p class="hint"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.6a6 6 0 0 1-4.9-2.5L4.6 15.7a1.5 1.5 0 0 1 2.3-1.9L9 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Select a state to see what it means</span></p>
+        <div class="sts nudge" role="tablist" aria-label="ISO 19650 information states" id="sts"><button role="tab" aria-selected="true">WIP</button><button role="tab" aria-selected="false">Shared</button><button role="tab" aria-selected="false">Published</button><button role="tab" aria-selected="false">Archived</button></div>
+        <div class="stbar"><i id="stbar" style="width:25%"></i></div>
+        <p class="stx" id="stx" aria-live="polite"></p></div>
+    </div>
+    <div class="g g2"><figure class="f"><button aria-label="Enlarge: ACC folders set to the four ISO 19650 states"><img src="assets/img/main-im-01.webp" alt="ACC folders set to the four ISO 19650 states" loading="lazy"></button><figcaption><code>IM-01</code><b>ACC folders mapped to the four ISO 19650 states</b></figcaption></figure><figure class="f"><button aria-label="Enlarge: Master Information Delivery Plan"><img src="assets/img/main-im-04.webp" alt="Master Information Delivery Plan" loading="lazy"></button><figcaption><code>IM-04</code><b>Master Information Delivery Plan</b></figcaption></figure></div>
+    <div class="g g2" style="margin-top:16px"><figure class="f"><button aria-label="Enlarge: Naming standard enforced at upload"><img src="assets/img/main-im-02.webp" alt="Naming standard enforced at upload" loading="lazy"></button><figcaption><code>IM-02</code><b>Naming standard enforced at upload</b></figcaption></figure><figure class="f"><button aria-label="Enlarge: Federated model shared in the ACC viewer"><img src="assets/img/main-im-03.webp" alt="Federated model shared in the ACC viewer" loading="lazy"></button><figcaption><code>IM-03</code><b>Federated model shared in the ACC viewer</b></figcaption></figure></div>
+  </div>
+</section>
+
+<section id="coordination">
+  <div class="wrap">
+    <p class="eyb"><i>03</i>BIM coordination</p>
+    <h2 class="rv">Find it, assign it, close it.</h2>
+    <p class="sub rv">On the same data centre, I federated the discipline models on shared coordinates, then found, assigned and closed clashes in Navisworks, ACC, Solibri and BIMcollab. This is where services routes are checked against structure and architecture.</p>
+    <div style="margin-top:36px"><p class="hint"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.6a6 6 0 0 1-4.9-2.5L4.6 15.7a1.5 1.5 0 0 1 2.3-1.9L9 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Select a step to see the evidence</span></p></div>
+    <div class="stp nudge" role="tablist" aria-label="Coordination steps" id="stp">
+      <button role="tab" aria-selected="false" data-s="1"><b>1</b>Federate<span>Discipline models on shared coordinates</span></button>
+      <button role="tab" aria-selected="true" data-s="2"><b>2</b>Detect<span>Clash Detective, ACC clash matrix, Solibri rules</span></button>
+      <button role="tab" aria-selected="false" data-s="3"><b>3</b>Assign<span>Clash converted to an owned issue</span></button>
+      <button role="tab" aria-selected="false" data-s="4"><b>4</b>Track<span>BCF issues in BIMcollab</span></button>
+      <button role="tab" aria-selected="false" data-s="5"><b>5</b>Close<span>Re-check and sign off</span></button>
+    </div>
+    <div class="cog" id="cog">
+      <figure class="f" data-s="1"><button aria-label="Enlarge: Navisworks federated model"><img src="assets/img/main-nw-01.webp" alt="Navisworks federated model" loading="lazy"></button><figcaption><code>NW-01</code><b>Navisworks: federated model</b></figcaption></figure>
+      <figure class="f" data-s="1"><button aria-label="Enlarge: Federated model in the ACC viewer"><img src="assets/img/main-im-03.webp" alt="Federated model in the ACC viewer" loading="lazy"></button><figcaption><code>IM-03</code><b>ACC viewer: federated model</b></figcaption></figure>
+      <figure class="f" data-s="2"><button aria-label="Enlarge: Clash Detective run and review"><img src="assets/img/main-nw-02.webp" alt="Clash Detective run and review" loading="lazy"></button><figcaption><code>NW-02</code><b>Clash Detective: run and review</b></figcaption></figure>
+      <figure class="f" data-s="2"><button aria-label="Enlarge: ACC clash matrix"><img src="assets/img/main-cl-02.webp" alt="ACC clash matrix" loading="lazy"></button><figcaption><code>CL-02</code><b>ACC clash matrix</b></figcaption></figure>
+      <figure class="f" data-s="2"><button aria-label="Enlarge: Solibri severity ranking"><img src="assets/img/main-so-02.webp" alt="Solibri severity ranking" loading="lazy"></button><figcaption><code>SO-02</code><b>Solibri: severity ranking</b></figcaption></figure>
+      <figure class="f" data-s="3"><button aria-label="Enlarge: Clash converted to an assigned issue"><img src="assets/img/main-cl-03.webp" alt="Clash converted to an assigned issue" loading="lazy"></button><figcaption><code>CL-03</code><b>Clash to assigned issue</b></figcaption></figure>
+      <figure class="f" data-s="4"><button aria-label="Enlarge: BCF export"><img src="assets/img/main-bc-01.webp" alt="BCF export" loading="lazy"></button><figcaption><code>BC-01</code><b>BCF export</b></figcaption></figure>
+      <figure class="f" data-s="4"><button aria-label="Enlarge: BIMcollab issue record"><img src="assets/img/main-bc-03.webp" alt="BIMcollab issue record" loading="lazy"></button><figcaption><code>BC-03</code><b>BIMcollab issue record</b></figcaption></figure>
+      <figure class="f" data-s="5"><button aria-label="Enlarge: Issue dashboard"><img src="assets/img/main-bc-04.webp" alt="Issue dashboard" loading="lazy"></button><figcaption><code>BC-04</code><b>Issue dashboard: open to closed</b></figcaption></figure>
+    </div>
+    <p class="callout rv" style="margin-top:18px"><span class="ic">MEP</span><span><b>In my own model too.</b> The HVAC project checks the same thing in section: ducts and plant between floor levels and clear of structure. See <a href="#c4" style="color:var(--teal2)">Coordination in Section →</a></span></p>
+  </div>
+</section>
+
 <section id="toolkit">
   <div class="wrap">
-    <p class="eyb"><i>02</i>Revit MEP toolkit</p>
+    <p class="eyb"><i>04</i>Revit MEP toolkit</p>
     <h2 class="rv">What I can do in Revit MEP, with the evidence.</h2>
     <p class="sub rv">Each skill links to where it is shown in the project above.</p>
     <div class="tk" id="tk"></div>
@@ -433,20 +562,46 @@ footer a:hover{text-decoration:underline}
 
 <section class="dark" id="live">
   <div class="wrap">
-    <p class="eyb"><i>03</i>MEP on live work</p>
+    <p class="eyb"><i>05</i>MEP on live work</p>
     <h2 class="rv">Beyond one model.</h2>
     <p class="sub rv">Services coordination on a live UK project, HVAC delivery for US clients, and research on how a building's cooling demand behaves.</p>
     <div class="lw">
-      <a class="rv" href="https://sharj0101-ops.github.io/Common/#co"><span class="im"><img src="assets/img/live-coordination.webp" alt="Navisworks Clash Detective review on the data centre" loading="lazy"></span><span class="tx"><small>BIMWISE UK · live data centre</small><b>MEP clash coordination</b><p>Federated models, clash detection in Navisworks, ACC and Solibri, BCF issues tracked to close-out in Revizto.</p><span class="go">See the workflow <em>→</em></span></span></a>
+      <a class="rv" href="#coordination"><span class="im"><img src="assets/img/live-coordination.webp" alt="Navisworks Clash Detective review on the data centre" loading="lazy"></span><span class="tx"><small>BIMWISE UK · live data centre</small><b>MEP clash coordination</b><p>Federated models, clash detection in Navisworks, ACC and Solibri, BCF issues tracked to close-out in Revizto.</p><span class="go">See the workflow <em>→</em></span></span></a>
       <a class="rv" href="#experience"><span class="im ph"><span>Revit · SketchUp<br>US commercial projects</span></span><span class="tx"><small>Newmark · US commercial clients</small><b>HVAC ductwork in live projects</b><p>Modelled HVAC ductwork and coordinated services inside the architectural model, with revisions managed through QA checks.</p><span class="go">See experience <em>→</em></span></span></a>
       <a class="rv" href="#research"><span class="im"><img src="assets/img/live-research.webp" alt="Power BI prediction results page" loading="lazy"></span><span class="tx"><small>MSc research · Coventry University</small><b>Predicting chilled-water demand</b><p>Hourly electricity and chilled-water data for a 21-storey building, tested with machine learning against a persistence baseline.</p><span class="go">See Project 02 <em>→</em></span></span></a>
     </div>
   </div>
 </section>
 
+<section id="automation" style="background:#fff">
+  <div class="wrap">
+    <p class="eyb"><i>06</i>Automation</p>
+    <h2 class="rv">Less repetition in Revit.</h2>
+    <p class="sub rv">Taking repetitive steps out of Revit with pyRevit, letting schedules calculate rather than retyping numbers, and exploring how an MCP server could let an AI assistant query and check a model, with a person always approving the result.</p>
+    <div class="card aut rv"><svg class="mcp" viewBox="0 0 900 260" role="img" aria-label="Revit to pyRevit (applied) to MCP server and AI assistant (exploring)"><g font-family="Inter,Arial,sans-serif" text-anchor="middle">
+<rect x="10" y="70" width="190" height="110" rx="14" class="b1"/><text x="105" y="118" class="t1">Revit MEP model</text><text x="105" y="142" class="t2">systems · parameters</text>
+<rect x="250" y="70" width="190" height="110" rx="14" class="b1"/><text x="345" y="118" class="t1">pyRevit</text><text x="345" y="142" class="t2">Python inside Revit</text>
+<rect x="490" y="70" width="180" height="110" rx="14" class="b2"/><text x="580" y="118" class="t1">MCP server</text><text x="580" y="142" class="t2">tools for an AI client</text>
+<rect x="710" y="70" width="180" height="110" rx="14" class="b2"/><text x="800" y="118" class="t1">AI assistant</text><text x="800" y="142" class="t2">queries · checks · drafts</text>
+<path d="M200 125H248" class="a1"/><path d="M440 125H488" class="a2"/><path d="M670 125H708" class="a2"/><path d="M800 180C800 240 105 240 105 182" class="a2"/>
+<text x="225" y="40" class="t3 ok">APPLIED IN PRACTICE</text><text x="690" y="40" class="t3 ex">EXPLORING · NOT YET IMPLEMENTED</text><text x="450" y="252" class="t2">results always returned to the modeller to review and approve</text></g></svg></div>
+    <div class="card cmp rv" id="cmp"><p class="hint"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.6a6 6 0 0 1-4.9-2.5L4.6 15.7a1.5 1.5 0 0 1 2.3-1.9L9 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Switch between manual and automated</span></p><br>
+      <div class="tabs nudge" role="tablist"><button class="on" data-m="t" role="tab" aria-selected="true">Manual</button><button data-m="a" role="tab" aria-selected="false">Automated</button></div>
+      <div class="rows">
+        <div><b>Sheets and views</b><span class="m">Views placed and tagged one by one</span><span class="a">pyRevit batches repetitive steps <i class="st ok">Applied</i></span></div>
+        <div><b>MEP schedules</b><span class="m">Flow and sizes typed into tables</span><span class="a">Revit schedules read flow and pressure drop from the model <i class="st ok">Applied</i></span></div>
+        <div><b>Model checking</b><span class="m">Visual review and manual lists</span><span class="a">Solibri rule sets; AI-assisted queries via MCP <i class="st ex">Exploring</i></span></div>
+        <div><b>File control</b><span class="m">Folders and names by hand</span><span class="a">CDE naming validated at upload <i class="st ok">Implemented</i></span></div>
+        <div><b>Building data</b><span class="m">Exported to spreadsheets</span><span class="a">SQL database and Python pipeline (Project 02) <i class="st ok">Implemented</i></span></div>
+      </div>
+    </div>
+    <p class="note">The labels show status honestly: pyRevit and calculated schedules are used in day-to-day Revit work, while MCP and AI-assisted checking are concepts being explored, not delivered features.</p>
+  </div>
+</section>
+
 <section id="experience">
   <div class="wrap">
-    <p class="eyb"><i>04</i>Experience</p>
+    <p class="eyb"><i>07</i>Experience</p>
     <h2 class="rv">Experience and education</h2>
     <div class="xp">
       <div class="tl">
@@ -470,7 +625,7 @@ footer a:hover{text-decoration:underline}
 
 <section class="dark" id="contact">
   <div class="wrap ct">
-    <div><p class="eyb"><i>05</i>Contact</p><h2 class="rv">Looking for an MEP BIM role in the UK.</h2><p class="sub rv">Available for full-time roles now. Open to MEP BIM Technician, Revit MEP Technician, HVAC BIM Modeller and MEP BIM Coordinator roles.</p></div>
+    <div><p class="eyb"><i>08</i>Contact</p><h2 class="rv">Looking for an MEP BIM role in the UK.</h2><p class="sub rv">Available for full-time roles now. Open to MEP BIM Technician, Revit MEP Technician, HVAC BIM Modeller and MEP BIM Coordinator roles.</p></div>
     <div class="cl rv">
       <a href="mailto:sharj0101@gmail.com"><small>Email</small><b>sharj0101@gmail.com</b></a>
       <a href="tel:+447721449513"><small>Phone</small><b>+44 7721 449513</b></a>
@@ -481,7 +636,7 @@ footer a:hover{text-decoration:underline}
 </section>
 </main>
 
-<footer><div class="wrap"><span>© 2027 Sharj Tirumalasetti · MEP BIM · Revit MEP · HVAC</span><span>More work:<a href="https://sharj0101-ops.github.io/Common/">Main portfolio</a><a href="https://sharj0101-ops.github.io/Structural-Architectural-/">Structural &amp; Architectural</a><a href="https://sharj0101-ops.github.io/Common/research/">MSc Research</a></span></div></footer>
+<footer><div class="wrap"><span>© 2027 Sharj Tirumalasetti · MEP BIM · Revit MEP · HVAC</span><span><a href="#top">Back to top ↑</a></span></div></footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged image"><button id="lbx">Close ✕</button><button class="nv pv" id="lbp" aria-label="Previous image">‹</button><img id="lbi" alt=""><button class="nv nx" id="lbn" aria-label="Next image">›</button><p id="lbc"></p></div>
 
@@ -514,8 +669,8 @@ $('#tk').innerHTML=TK.map((t,i)=>`<div class="rv"><i>${String(i+1).padStart(2,'0
 $$('#tk .rv').forEach(el=>rv.observe(el));
 // sheets
 const SH=[['A101','Level 1 · Part A','sheet-a101','Level 1 HVAC plan, part A, with matchline to part B and air legend'],['A102','Level 1 · Part B','sheet-a102','Level 1 HVAC plan, part B'],['A103','Level 1 · Master Plan','sheet-a103','Key plan of the whole floor'],['A104','3D Views','sheet-a104','Level 1, Level 2 and roof 3D views on one sheet'],['A106','Roof Region 1','sheet-a106','Roof plant region 1: enlarged plans, sections and pipe legend'],['A107','Roof Region 2','sheet-a107','Roof plant region 2: enlarged plans and sections']];
-const sl=$('#sheets');SH.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('role','tab');b.setAttribute('aria-selected',i===2);b.innerHTML=`<i>${s[0]}</i>${s[1]}`;b.onclick=()=>show(i);sl.appendChild(b)});
-function show(i){const s=SH[i];$$('#sheets button').forEach((b,k)=>b.setAttribute('aria-selected',k===i));const im=$('#sheetimg');im.style.opacity=.2;im.onload=()=>im.style.opacity=1;im.src='assets/img/'+s[2]+'.webp';im.alt='Sheet '+s[0]+': '+s[1];$('#sheetcap').textContent=s[0]+' · '+s[3]}
+const sl=$('#sheets');SH.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('role','tab');b.setAttribute('aria-selected',i===2);b.innerHTML=`<i>${s[0]}</i>${s[1]}`;b.onclick=()=>{sl.classList.remove('nudge');show(i)};sl.appendChild(b)});let cur=2;
+function show(i){cur=i;$('#shc').textContent=(i+1)+' / '+SH.length;const s=SH[i];$$('#sheets button').forEach((b,k)=>b.setAttribute('aria-selected',k===i));const im=$('#sheetimg');im.style.opacity=.2;im.onload=()=>im.style.opacity=1;im.src='assets/img/'+s[2]+'.webp';im.alt='Sheet '+s[0]+': '+s[1];$('#sheetcap').textContent=s[0]+' · '+s[3]}
 show(2);
 // lightbox with prev/next
 const lb=$('#lb'),li=$('#lbi'),lc=$('#lbc');let set=[],idx=0,last;
@@ -524,11 +679,23 @@ function open(i){set=items();idx=i;last=document.activeElement;render();lb.class
 function render(){li.src=set[idx].src;li.alt=set[idx].cap;lc.textContent=set[idx].cap+'  ·  '+(idx+1)+' / '+set.length}
 function close(){lb.classList.remove('on');last&&last.focus()}
 $$('.f button').forEach((b,i)=>b.addEventListener('click',()=>open(i)));
+$('#shp').onclick=()=>{sl.classList.remove('nudge');show((cur-1+SH.length)%SH.length)};$('#shn').onclick=()=>{sl.classList.remove('nudge');show((cur+1)%SH.length)};sl.addEventListener('keydown',e=>{if(['ArrowDown','ArrowRight','ArrowUp','ArrowLeft'].includes(e.key)){e.preventDefault();const n=(cur+(e.key==='ArrowDown'||e.key==='ArrowRight'?1:-1)+SH.length)%SH.length;show(n);sl.children[n].focus()}});
 $('#sheetbtn').onclick=()=>{set=[{src:$('#sheetimg').src,cap:$('#sheetcap').textContent}];idx=0;last=document.activeElement;render();lb.classList.add('on');$('#lbx').focus()};
 $('#lbx').onclick=close;$('#lbp').onclick=()=>{idx=(idx-1+set.length)%set.length;render()};$('#lbn').onclick=()=>{idx=(idx+1)%set.length;render()};
 lb.addEventListener('click',e=>{if(e.target===lb)close()});
 addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')$('#lbn').click();if(e.key==='ArrowLeft')$('#lbp').click()});
 })();
+// ISO 19650 states
+(function(){const T=[['Work in progress','Each task team\'s own working files. Only the author team sees them, and nothing leaves WIP until it has been checked.'],['Shared','Checked against the naming standard and shared with the other task teams for coordination.'],['Published','Approved and authorised for use, for example drawings issued for construction.'],['Archived','Superseded or complete, kept as the project record.']];
+const g=document.getElementById('sts'),bs=[...g.children],x=document.getElementById('stx'),bar=document.getElementById('stbar');
+function sel(i){bs.forEach((b,k)=>b.setAttribute('aria-selected',k===i));x.innerHTML='<b>'+T[i][0]+'</b>'+T[i][1];bar.style.width=((i+1)*25)+'%'}
+bs.forEach((b,i)=>b.onclick=()=>{g.classList.remove('nudge');sel(i)});sel(0)})();
+// coordination steps
+(function(){const g=document.getElementById('stp'),bs=[...g.children],fs=[...document.querySelectorAll('#cog .f')];
+function sel(s){bs.forEach(b=>b.setAttribute('aria-selected',b.dataset.s===s));fs.forEach(f=>f.classList.toggle('show',f.dataset.s===s))}
+bs.forEach(b=>b.onclick=()=>{g.classList.remove('nudge');sel(b.dataset.s)});sel('2')})();
+// manual vs automated
+(function(){const c=document.getElementById('cmp'),t=c.querySelector('.tabs');t.querySelectorAll('button').forEach(b=>b.onclick=()=>{t.classList.remove('nudge');t.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});c.classList.toggle('ai',b.dataset.m==='a')})})();
 // chilled-water chart
 (function(){const D=window.RESEARCH_DATA;if(!D)return;const d=D.chilledwater,svg=document.getElementById('cw'),ns='http://www.w3.org/2000/svg';
 const MET={persistence:['Persistence',13.34,null],rf:['Random Forest',17.52,'+31.4%'],et:['Extra Trees',26.90,'+101.6%'],hgb:['Gradient Boosting',23.22,'+74.1%']};
@@ -537,11 +704,17 @@ const W=1000,H=300,pl=44,pr=10,pt=12,pb=26,n=d.t.length;const mx=Math.max(...d.a
 const X=i=>pl+(W-pl-pr)*i/(n-1),Y=v=>pt+(H-pt-pb)*(1-v/mx);
 function el(t,a){const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e}
 function path(y){let s='';y.forEach((v,i)=>{s+=(i==0||br[i]?'M':'L')+X(i).toFixed(1)+' '+Y(v).toFixed(1)});return s}
-function draw(m){svg.innerHTML='';for(let k=0;k<=4;k++){const v=mx*k/4;el('line',{x1:pl,x2:W-pr,y1:Y(v),y2:Y(v),class:'ax'});el('text',{x:pl-6,y:Y(v)+3,'text-anchor':'end'}).textContent=Math.round(v)}
+let M='persistence';function draw(m){M=m;svg.innerHTML='';for(let k=0;k<=4;k++){const v=mx*k/4;el('line',{x1:pl,x2:W-pr,y1:Y(v),y2:Y(v),class:'ax'});el('text',{x:pl-6,y:Y(v)+3,'text-anchor':'end'}).textContent=Math.round(v)}
 let last='';d.t.forEach((t,i)=>{const day=t.slice(0,10);if(day!==last){last=day;if(+t.slice(8,10)%2==0)el('text',{x:X(i),y:H-8,'text-anchor':'middle'}).textContent=t.slice(8,10)+' Apr'}});
 el('path',{d:path(d.actual),fill:'none',stroke:'#0a1622','stroke-width':1.6});el('path',{d:path(d[m]),fill:'none',stroke:'#1fa5a0','stroke-width':1.8});
 const mm=MET[m];document.getElementById('cwm').textContent=mm[0];document.getElementById('cwx').textContent='MAE '+mm[1].toFixed(2)+' kWh'+(mm[2]?' · '+mm[2]+' vs persistence':' · best for chilled water')}
-document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw(b.dataset.m)});draw('persistence')})();
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{b.parentNode.classList.remove('nudge');document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw(b.dataset.m)});draw('persistence');
+const tt=document.getElementById('cwt');let vl;
+svg.addEventListener('mousemove',e=>{const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W;let i=Math.round((x-pl)/(W-pl-pr)*(n-1));if(i<0||i>=n){tt.style.opacity=0;return}
+if(!vl){vl=document.createElementNS(ns,'line');vl.setAttribute('stroke','#9aa8b5');vl.setAttribute('stroke-dasharray','3 3')}svg.appendChild(vl);vl.setAttribute('x1',X(i));vl.setAttribute('x2',X(i));vl.setAttribute('y1',pt);vl.setAttribute('y2',H-pb);
+const cr=svg.parentNode.getBoundingClientRect();tt.style.left=(e.clientX-cr.left)+'px';tt.style.top=(r.top-cr.top+(Y(Math.max(d.actual[i],d[M][i]))/H)*r.height)+'px';
+tt.innerHTML=d.t[i].slice(8,10)+' Apr '+d.t[i].slice(11)+' · actual <b>'+d.actual[i].toFixed(1)+'</b> · '+MET[M][0]+' <b>'+d[M][i].toFixed(1)+'</b> kWh';tt.style.opacity=1});
+svg.addEventListener('mouseleave',()=>{tt.style.opacity=0;vl&&vl.remove()})})();
 </script>
 </body>
 </html>
